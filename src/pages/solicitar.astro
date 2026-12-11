@@ -174,7 +174,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
         <div class="grid gap-3 sm:grid-cols-2">
           <label class="card flex cursor-pointer gap-3 p-5 transition has-[:checked]:border-[#d9531e] has-[:checked]:bg-[#570509]">
             <input type="radio" name="tipo" value="programada" class="mt-1 accent-[#d9531e]" checked />
-            <span><span class="font-semibold text-white">Consulta programada</span><span class="block text-sm text-ink-soft mt-0.5">Turnos desde mañana y hasta dos semanas.</span></span>
+            <span><span class="font-semibold text-white">Consulta programada</span><span class="block text-sm text-ink-soft mt-0.5">Turnos desde mañana y hasta {agenda.programada.hastaDias / 7} semanas.</span></span>
           </label>
           <label class="card flex cursor-pointer gap-3 p-5 transition has-[:checked]:border-[#d9531e] has-[:checked]:bg-[#570509]">
             <input type="radio" name="tipo" value="prioritaria" class="mt-1 accent-[#d9531e]" />
@@ -200,12 +200,15 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
       </div>
 
       <div class="flex flex-col gap-3">
-        <span class="font-semibold text-white">Día</span>
-        <div id="days" class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="listbox" aria-label="Días disponibles"></div>
+        <div class="flex items-center justify-between gap-3">
+          <button type="button" id="wk-prev" class="rounded-xl border border-[#78181e] bg-[#2c0002] px-3 py-2 text-sm font-semibold text-white disabled:opacity-30 hover:border-[#e06d3b]" aria-label="Semana anterior">←</button>
+          <span id="wk-label" class="text-center font-semibold text-white">Semana</span>
+          <button type="button" id="wk-next" class="rounded-xl border border-[#78181e] bg-[#2c0002] px-3 py-2 text-sm font-semibold text-white disabled:opacity-30 hover:border-[#e06d3b]" aria-label="Semana siguiente">→</button>
+        </div>
+        <div id="days" class="grid grid-cols-7 gap-1.5 sm:gap-2" role="listbox" aria-label="Días de la semana"></div>
         <span class="font-semibold text-white">Horario</span>
         <div id="slots" class="grid grid-cols-3 gap-2 sm:grid-cols-5" aria-live="polite"></div>
         <p id="agenda-msg" class="text-sm text-ink-soft">Cargando turnos…</p>
-        <p class="text-xs text-ink-soft">Horarios en hora de Argentina.</p>
       </div>
 
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center pt-2">
@@ -253,13 +256,13 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
   </section>
 </Base>
 
-<script define:vars={{ versions: site.legalVersions, contactEmail: site.email, pros, mods, retencion: { programada: agenda.reservaMin, prioritaria: agenda.reservaPrioritariaMin } }}>
+<script define:vars={{ versions: site.legalVersions, contactEmail: site.email, pros, mods, retencion: { programada: agenda.reservaMin, prioritaria: agenda.reservaPrioritariaMin }, agendaDias: agenda.programada.hastaDias }}>
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const startedAt = Date.now();
   const TZ = 'America/Argentina/Buenos_Aires';
   let triageAnswers = {};
-  const st = { tipo: 'programada', modalidad: 'estandar', pro: '', slots: [], day: null, slot: null, demo: false, sinTurno: false };
+  const st = { tipo: 'programada', modalidad: 'estandar', pro: '', slots: [], day: null, week: null, slot: null, demo: false, sinTurno: false };
 
   const show = (id) => {
     ['step-triage', 'step-safety', 'step-turno', 'step-datos'].forEach((s) => {
@@ -320,7 +323,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
   }
 
   async function cargar() {
-    st.slot = null; st.day = null; $('turno-next').disabled = true;
+    st.slot = null; st.day = null; st.week = null; $('turno-next').disabled = true;
     $('days').innerHTML = ''; $('slots').innerHTML = '';
     $('agenda-msg').textContent = 'Cargando turnos…';
     try {
@@ -334,31 +337,80 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
     }
   }
 
+  // ── Semana completa (lunes a domingo), con flechas ──
+  const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const addDays = (key, n) => { const d = new Date(key + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const lunesDe = (key) => { const dow = new Date(key + 'T12:00:00Z').getUTCDay(); return addDays(key, -((dow + 6) % 7)); };
+  const nombreCorto = (id) => (pros.find((x) => x.id === id)?.nombre ?? '').replace(/^Lic\.\s*/, '').split(' ')[0];
+  const labelSemana = (lun) => {
+    const a = new Date(lun + 'T12:00:00Z'); const b = new Date(addDays(lun, 6) + 'T12:00:00Z');
+    return a.getUTCMonth() === b.getUTCMonth()
+      ? `Semana del ${a.getUTCDate()} al ${b.getUTCDate()} de ${MESES[b.getUTCMonth()]}`
+      : `Semana del ${a.getUTCDate()} de ${MESES[a.getUTCMonth()]} al ${b.getUTCDate()} de ${MESES[b.getUTCMonth()]}`;
+  };
+
   function render() {
     const list = st.slots.filter((s) => !st.pro || s.profesionalId === st.pro);
     // un horario por inicio: si varias están libres, se asigna la primera
     const byStart = new Map();
     list.forEach((s) => { if (!byStart.has(s.start)) byStart.set(s.start, s); });
     const uniq = [...byStart.values()];
-    const days = [...new Set(uniq.map((s) => dayKey(s.start)))];
-    if (!days.length) {
-      $('days').innerHTML = ''; $('slots').innerHTML = '';
-      $('agenda-msg').textContent = st.tipo === 'prioritaria' ? 'No quedan turnos en las próximas 24 h. Probá con una consulta programada o pedí que te contactemos.' : 'No hay turnos libres con este filtro.';
+    const porDia = new Map();
+    list.forEach((s) => { const k = dayKey(s.start); if (!porDia.has(k)) porDia.set(k, []); porDia.get(k).push(s); });
+
+    // semanas posibles: desde la semana de hoy hasta la del último turno de la ventana
+    const hoy = dayKey(new Date().toISOString());
+    const primera = lunesDe(hoy);
+    const ultimaClave = st.slots.length ? dayKey(st.slots[st.slots.length - 1].start) : hoy;
+    const ultima = lunesDe(st.tipo === 'prioritaria' ? addDays(hoy, 1) : addDays(hoy, Math.max(0, (agendaDias ?? 14))));
+    const tope = ultimaClave > ultima ? lunesDe(ultimaClave) : ultima;
+    if (!st.week) st.week = uniq.length ? lunesDe(dayKey(uniq[0].start)) : primera;
+    if (st.week < primera) st.week = primera;
+    if (st.week > tope) st.week = tope;
+    $('wk-prev').disabled = st.week <= primera;
+    $('wk-next').disabled = st.week >= tope;
+    $('wk-label').textContent = labelSemana(st.week);
+
+    const dias = [...Array(7)].map((_, i) => addDays(st.week, i));
+    const conTurnos = dias.filter((d) => (porDia.get(d) ?? []).length);
+    if (!st.day || !dias.includes(st.day) || !conTurnos.includes(st.day)) st.day = conTurnos[0] ?? null;
+
+    $('days').innerHTML = dias.map((d) => {
+      const ds = porDia.get(d) ?? [];
+      const unicos = new Set(ds.map((s) => s.start)).size;
+      const quienes = [...new Set(ds.map((s) => s.profesionalId))].map(nombreCorto).join(' · ');
+      const dt = new Date(d + 'T12:00:00Z');
+      const on = d === st.day;
+      const base = 'flex min-h-[5.5rem] flex-col items-center justify-start gap-0.5 rounded-xl border px-1 py-2 text-center transition';
+      const cls = !unicos
+        ? `${base} cursor-not-allowed border-[#4e0205] bg-transparent text-white/35`
+        : on ? `${base} border-[#d9531e] bg-[#d9531e] text-white` : `${base} border-[#78181e] bg-[#2c0002] text-[#ffdad5] hover:border-[#e06d3b]`;
+      return `<button type="button" data-day="${d}" role="option" aria-selected="${on}" ${unicos ? '' : 'disabled'} class="${cls}">
+        <span class="text-[11px] uppercase tracking-wide">${DIAS[dt.getUTCDay()]}</span>
+        <span class="text-lg font-bold leading-none">${dt.getUTCDate()}</span>
+        <span class="text-[10px] leading-tight">${unicos ? `${unicos} turno${unicos === 1 ? '' : 's'}` : 'sin turnos'}</span>
+        ${!st.pro && quienes ? `<span class="hidden text-[10px] leading-tight opacity-80 sm:block">${quienes}</span>` : ''}
+      </button>`;
+    }).join('');
+
+    if (!st.day) {
+      $('slots').innerHTML = '';
+      $('agenda-msg').textContent = st.tipo === 'prioritaria'
+        ? 'No quedan turnos en las próximas 24 h. Probá con una consulta programada o pedí que te contactemos.'
+        : (uniq.length ? 'Esta semana no hay turnos libres. Pasá a la semana siguiente con la flecha.' : 'No hay turnos libres con este filtro.');
       return;
     }
-    if (!st.day || !days.includes(st.day)) st.day = days[0];
-    $('days').innerHTML = days.map((d) => {
-      const s = uniq.find((x) => dayKey(x.start) === d);
-      const on = d === st.day;
-      return `<button type="button" data-day="${d}" role="option" aria-selected="${on}" class="shrink-0 rounded-xl border px-4 py-3 text-sm font-semibold capitalize transition ${on ? 'border-[#d9531e] bg-[#d9531e] text-white' : 'border-[#78181e] bg-[#2c0002] text-[#ffdad5] hover:border-[#e06d3b]'}">${fmtDay(s.start)}</button>`;
-    }).join('');
     const daySlots = uniq.filter((s) => dayKey(s.start) === st.day);
     $('slots').innerHTML = daySlots.map((s) => {
       const on = st.slot && st.slot.start === s.start;
-      return `<button type="button" data-start="${s.start}" data-pro="${s.profesionalId}" class="rounded-xl border px-3 py-2.5 text-sm font-semibold tabular-nums transition ${on ? 'border-[#d9531e] bg-[#d9531e] text-white' : 'border-[#78181e] bg-[#2c0002] text-[#ffdad5] hover:border-[#e06d3b]'}">${fmtTime(s.start)}</button>`;
+      return `<button type="button" data-start="${s.start}" data-pro="${s.profesionalId}" class="flex flex-col items-center rounded-xl border px-3 py-2.5 text-sm font-semibold tabular-nums transition ${on ? 'border-[#d9531e] bg-[#d9531e] text-white' : 'border-[#78181e] bg-[#2c0002] text-[#ffdad5] hover:border-[#e06d3b]'}">${fmtTime(s.start)}${st.pro ? '' : `<span class="text-[10px] font-normal opacity-80">${nombreCorto(s.profesionalId)}</span>`}</button>`;
     }).join('');
     $('agenda-msg').textContent = st.demo ? 'Agenda de muestra: todavía no está conectada al calendario real.' : '';
   }
+
+  $('wk-prev').addEventListener('click', () => { st.week = addDays(st.week, -7); st.day = null; st.slot = null; $('turno-next').disabled = true; render(); });
+  $('wk-next').addEventListener('click', () => { st.week = addDays(st.week, 7); st.day = null; st.slot = null; $('turno-next').disabled = true; render(); });
 
   document.querySelectorAll('input[name=tipo]').forEach((r) => r.addEventListener('change', () => { st.tipo = r.value; syncTipo(); cargar(); }));
   $('modalidad').addEventListener('change', (e) => { st.modalidad = e.target.value; cargar(); });

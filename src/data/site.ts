@@ -172,7 +172,7 @@ export const agenda = {
   // Si un pago llega cuando la reserva ya venció y otra persona tomó el turno:
   // 'devolver' = devolución automática por Mercado Pago · 'avisar' = solo mail al equipo.
   pagoTardio: 'devolver' as 'devolver' | 'avisar',
-  programada: { desdeHoras: 24, hastaDias: 14 },
+  programada: { desdeHoras: 24, hastaDias: 28 }, // hasta 4 semanas hacia adelante
   prioritaria: { desdeHoras: 2, hastaHoras: 24 },
 };
 
