@@ -12,11 +12,12 @@ import Base from '../layouts/Base.astro';
   </section>
 </Base>
 <script>
-  const q = new URLSearchParams(location.search);
-  const r = q.get('reserva');
+  // Medicion.astro ya leyó y limpió la dirección (ver window.__pp).
+  const pp = (window as any).__pp ?? {};
+  const r = pp.reserva;
   const set = (id: string, v: string) => { document.getElementById(id)!.innerHTML = v; };
   if (r === 'ok') {
-    const ini = q.get('inicio');
+    const ini = pp.inicio;
     const tz = 'America/Argentina/Buenos_Aires';
     const d0 = ini ? new Date(ini).toLocaleDateString('es-AR', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'long' }) : '';
     const when = ini ? d0.charAt(0).toUpperCase() + d0.slice(1) + ', ' + new Date(ini).toLocaleTimeString('es-AR', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' h' : '';

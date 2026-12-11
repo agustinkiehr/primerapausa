@@ -1,4 +1,5 @@
 ---
+import Medicion from '../components/Medicion.astro';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -12,8 +13,6 @@ interface Props {
 const { title, description = site.description, tracking = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — Orientación psicológica puntual`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const GA_ID = import.meta.env.PUBLIC_GA_ID;
-const PIXEL_ID = import.meta.env.PUBLIC_META_PIXEL_ID;
 const nav = [
   ['#situaciones', 'Situaciones'],
   ['#como-funciona', 'Cómo funciona'],
@@ -42,22 +41,7 @@ const isHome = Astro.url.pathname === '/';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet" />
-    {tracking && GA_ID && (
-      <Fragment>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
-        <script is:inline define:vars={{ GA_ID }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date()); gtag('config', GA_ID);
-        </script>
-      </Fragment>
-    )}
-    {tracking && PIXEL_ID && (
-      <script is:inline define:vars={{ PIXEL_ID }}>
-        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', PIXEL_ID); fbq('track', 'PageView');
-      </script>
-    )}
+    {tracking && <Medicion />}
   </head>
   <body>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-naranja focus:px-4 focus:py-2 focus:text-white">Ir al contenido</a>

@@ -123,7 +123,7 @@ export async function crearPago(
         pp_tipo: d.tipo,
       },
       notification_url: notificationUrl(origin),
-      back_urls: { success: `${origin}/gracias?reserva=ok`, pending: `${origin}/gracias?reserva=pendiente`, failure: `${origin}/solicitar?pago=error` },
+      back_urls: { success: `${origin}/gracias?reserva=ok&inicio=${enc(extra.inicio)}&m=${mod.id}&v=${mod.price}`, pending: `${origin}/gracias?reserva=pendiente`, failure: `${origin}/solicitar?pago=error` },
       auto_return: 'approved',
       // El pago solo puede quedar aprobado o rechazado (sin "pendiente").
       binary_mode: true,
