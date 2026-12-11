@@ -6,6 +6,12 @@ import { env } from './env';
 const API = 'https://www.googleapis.com/calendar/v3';
 let cached: { token: string; exp: number } | null = null;
 
+export class GoogleError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
 export const googleConfigured = () =>
   Boolean(env('GOOGLE_CLIENT_ID') && env('GOOGLE_CLIENT_SECRET') && env('GOOGLE_REFRESH_TOKEN'));
 
@@ -32,11 +38,55 @@ export async function gcal(path: string, init: RequestInit = {}) {
     ...init,
     headers: { Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json', ...(init.headers || {}) },
   });
-  if (!res.ok) throw new Error(`Google Calendar ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw new GoogleError(res.status, `Google Calendar ${res.status}: ${await res.text()}`);
   return res.status === 204 ? null : res.json();
 }
 
-export type Busy = { start: number; end: number };
+/** Intervalo ocupado o disponible, en milisegundos. id = evento de origen, si lo hay. */
+export type Busy = { start: number; end: number; id?: string };
+
+export type GEvent = {
+  id: string;
+  summary?: string;
+  status?: string;
+  transparency?: string;
+  created?: string;
+  start: { dateTime?: string; date?: string };
+  end: { dateTime?: string; date?: string };
+  extendedProperties?: { private?: Record<string, string> };
+  hangoutLink?: string;
+};
+
+/** Inicio y fin de un evento. Los de día completo se toman en hora de Argentina. */
+export function evRange(e: GEvent): Busy | null {
+  const p = (x: { dateTime?: string; date?: string }) =>
+    x?.dateTime ? Date.parse(x.dateTime) : x?.date ? Date.parse(`${x.date}T00:00:00-03:00`) : NaN;
+  const start = p(e.start);
+  const end = p(e.end);
+  if (Number.isNaN(start) || Number.isNaN(end)) return null;
+  return { start, end, id: e.id };
+}
+
+/** Eventos de un calendario entre dos fechas, con las repeticiones ya expandidas. */
+export async function listEvents(calendarId: string, timeMin: Date, timeMax: Date, extra: Record<string, string> = {}) {
+  const out: GEvent[] = [];
+  let pageToken: string | undefined;
+  do {
+    const q = new URLSearchParams({
+      timeMin: timeMin.toISOString(),
+      timeMax: timeMax.toISOString(),
+      singleEvents: 'true',
+      orderBy: 'startTime',
+      maxResults: '250',
+      ...extra,
+    });
+    if (pageToken) q.set('pageToken', pageToken);
+    const j = await gcal(`/calendars/${encodeURIComponent(calendarId)}/events?${q}`);
+    out.push(...(j.items ?? []));
+    pageToken = j.nextPageToken;
+  } while (pageToken);
+  return out;
+}
 
 export async function freeBusy(calendarIds: string[], timeMin: Date, timeMax: Date) {
   const j = await gcal('/freeBusy', {
@@ -50,14 +100,14 @@ export async function freeBusy(calendarIds: string[], timeMin: Date, timeMax: Da
   return out;
 }
 
-/** Borra los turnos guardados para pago cuyo tiempo venció. */
+/** Borra los turnos guardados para pago cuyo tiempo venció. Devuelve cuántos borró. */
 export async function releaseExpiredHolds(calendarId: string) {
-  const q = new URLSearchParams({ privateExtendedProperty: 'pp_estado=reservado', singleEvents: 'true', maxResults: '50' });
+  const q = new URLSearchParams({ privateExtendedProperty: 'pp_estado=reservado', singleEvents: 'true', maxResults: '250' });
   const j = await gcal(`/calendars/${encodeURIComponent(calendarId)}/events?${q}`);
   const now = Date.now();
+  const vencidos = (j.items ?? []).filter((e: any) => Number(e.extendedProperties?.private?.pp_vence ?? 0) < now);
   await Promise.all(
-    (j.items ?? [])
-      .filter((e: any) => Number(e.extendedProperties?.private?.pp_vence ?? 0) < now)
-      .map((e: any) => gcal(`/calendars/${encodeURIComponent(calendarId)}/events/${e.id}`, { method: 'DELETE' }).catch(() => null)),
+    vencidos.map((e: any) => gcal(`/calendars/${encodeURIComponent(calendarId)}/events/${e.id}`, { method: 'DELETE' }).catch(() => null)),
   );
+  return vencidos.length as number;
 }
