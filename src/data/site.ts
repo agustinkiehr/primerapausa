@@ -153,7 +153,7 @@ export const profesionales = [
     nombre: 'Lic. Lucía Rosales',
     titulo: 'Licenciada en Psicología · Modelo Sistémico',
     matricula: 'MP 47.772',
-    foto: '',
+    foto: '/equipo/lucia-rosales.jpg',
     bio: 'Licenciada en Psicología (UNMdP), formada en Modelo Sistémico y abordaje del trauma.',
     enfoque: ['Perspectiva sistémica', 'Abordaje del trauma', 'Vínculos y contexto'],
     calendario: 'Primera Pausa · Lucía',

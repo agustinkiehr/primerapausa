@@ -936,9 +936,14 @@ import Medicion from '../components/Medicion.astro';
 
         <!-- Profesional 2: Lic. Lucía Rosales -->
         <div class="bg-[#400009] p-8 lg:p-10 flex flex-col sm:flex-row gap-7 items-start shadow-lg border border-[#8a2b3b] hover:border-terracota/70 transition-all duration-300 reveal-init" style="transition-delay: 150ms;">
-          <div class="relative shrink-0 w-28 h-28 sm:w-36 sm:h-36 overflow-hidden border-2 border-terracota/70 bg-[#2b0306] flex flex-col items-center justify-center select-none">
-            <span class="font-serif text-3xl sm:text-4xl font-bold text-[#e06d3b] tracking-wider">LR</span>
-            <span class="w-6 h-0.5 bg-terracota mt-2"></span>
+          <div class="relative shrink-0 w-28 h-28 sm:w-36 sm:h-36 overflow-hidden border-2 border-terracota/70 bg-[#2b0306] flex items-center justify-center">
+            <img
+              alt="Lic. Lucía Rosales"
+              class="w-full h-full object-cover object-top"
+              src="/equipo/lucia-rosales.jpg"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-serif text-3xl font-bold text-[#e06d3b] tracking-wider">LR</span>
           </div>
           <div class="flex flex-col gap-3 flex-1">
             <div>
