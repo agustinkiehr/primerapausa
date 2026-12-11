@@ -126,8 +126,12 @@ export const modalidades = [
 ];
 
 // Para sumar una profesional: copiar un bloque. foto = ruta en /public/equipo/
-// calendarEnv = variable de entorno con el ID de su Google Calendar ("primary" si no está).
-// horarios: 0=domingo … 6=sábado, bloques "HH:MM" en hora de Argentina.
+// calendarEnv = variable de entorno con el ID de su calendario de Primera Pausa.
+//   En ese calendario, cada evento cuyo título empieza con "Disponible" es horario reservable
+//   (puede repetirse cada semana y cambiarse una semana puntual). Ahí también caen los turnos.
+// busyEnv = (opcional) variable con el ID de su calendario personal, compartido como "libre/ocupado".
+// horarios: solo para la agenda de muestra cuando Google no está conectado.
+//   0=domingo … 6=sábado, bloques "HH:MM" en hora de Argentina.
 export const profesionales = [
   {
     id: 'barbara-bellini',
@@ -138,6 +142,7 @@ export const profesionales = [
     bio: 'Licenciada en Psicología (UNMdP) y Sexóloga Clínica.',
     enfoque: ['Trauma y disociación', 'Sexología clínica', 'Formación en EMDR'],
     calendarEnv: 'GCAL_ID_1',
+    busyEnv: 'GCAL_BUSY_1',
     horarios: { 1: [['09:00', '13:00']], 3: [['09:00', '13:00']], 5: [['15:00', '19:00']] } as Record<number, string[][]>,
   },
   {
@@ -149,6 +154,7 @@ export const profesionales = [
     bio: 'Licenciada en Psicología (UNMdP), formada en Modelo Sistémico y abordaje del trauma.',
     enfoque: ['Perspectiva sistémica', 'Abordaje del trauma', 'Vínculos y contexto'],
     calendarEnv: 'GCAL_ID_2',
+    busyEnv: 'GCAL_BUSY_2',
     horarios: { 2: [['14:00', '20:00']], 4: [['14:00', '20:00']], 6: [['10:00', '13:00']] } as Record<number, string[][]>,
   },
 ];
@@ -157,7 +163,15 @@ export const profesionales = [
 export const agenda = {
   margenMin: 15, // descanso entre consultas
   pasoMin: 30, // cada cuánto puede empezar un turno
-  reservaMin: 15, // cuánto se guarda un turno mientras se paga
+  // Cuánto se guarda un turno mientras se paga (minutos). Pedido de las clientas: 60.
+  reservaMin: 60,
+  // Lo mismo para la Pausa Prioritaria (turnos del día). Sugerencia: 20 a 30 para no bloquear turnos de hoy.
+  reservaPrioritariaMin: 60,
+  // Título que marca un bloque reservable en el calendario de cada profesional.
+  etiquetaDisponible: 'Disponible',
+  // Si un pago llega cuando la reserva ya venció y otra persona tomó el turno:
+  // 'devolver' = devolución automática por Mercado Pago · 'avisar' = solo mail al equipo.
+  pagoTardio: 'devolver' as 'devolver' | 'avisar',
   programada: { desdeHoras: 24, hastaDias: 14 },
   prioritaria: { desdeHoras: 2, hastaHoras: 24 },
 };

@@ -2,7 +2,8 @@ import type { APIRoute } from 'astro';
 import { modalidades, profesionales } from '../../data/site';
 import { validar, esSpam, enviarMail } from '../../lib/solicitud';
 import { sigueLibre } from '../../lib/agenda';
-import { crearTurno, crearPago, mpConfigured, googleConfigured } from '../../lib/turnos';
+import { gcal } from '../../lib/google';
+import { crearTurno, crearPago, mpConfigured, googleConfigured, TurnoOcupado } from '../../lib/turnos';
 
 export const prerender = false;
 
@@ -29,11 +30,19 @@ export const POST: APIRoute = async ({ request, url }) => {
     const turno = await crearTurno(d, d.profesionalId, d.inicio);
     await enviarMail(d, { inicio: d.inicio, profesionalId: d.profesionalId, estado: turno.estado === 'confirmado' ? 'Confirmado' : 'Pago pendiente', meet: (turno as any).meet }).catch(() => null);
     if (mpConfigured()) {
-      const pago = await crearPago(url.origin, d, turno);
-      return Response.json({ ok: true, pago });
+      let pago: string;
+      try {
+        pago = await crearPago(url.origin, d, turno, { profesionalId: d.profesionalId, inicio: d.inicio });
+      } catch (e) {
+        // Sin link de pago no tiene sentido retener el turno.
+        await gcal(`/calendars/${encodeURIComponent(turno.calendarId)}/events/${encodeURIComponent(turno.eventId)}`, { method: 'DELETE' }).catch(() => null);
+        throw e;
+      }
+      return Response.json({ ok: true, pago, vence: turno.vence });
     }
     return Response.json({ ok: true, estado: turno.estado, inicio: d.inicio });
   } catch (e) {
+    if (e instanceof TurnoOcupado) return new Response('Ese horario se acaba de ocupar. Elegí otro.', { status: 409 });
     console.error(e);
     return new Response('No pudimos reservar el turno', { status: 502 });
   }

@@ -68,3 +68,23 @@ export async function enviarMail(d: any, turno?: { inicio: string; profesionalId
   if (!res.ok) console.error('Resend error', res.status, await res.text());
   return res.ok;
 }
+
+/** Aviso interno al equipo (pagos tardíos, devoluciones). No incluye datos de salud. */
+export async function avisarEquipo(asunto: string, lineas: Record<string, unknown>) {
+  if (!mailConfigured()) return false;
+  const rows = Object.entries(lineas)
+    .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#7e544d;vertical-align:top">${esc(k)}</td><td style="padding:6px 0">${esc(v)}</td></tr>`)
+    .join('');
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env('SOLICITUDES_FROM') || 'Primera Pausa <onboarding@resend.dev>',
+      to: env('SOLICITUDES_TO')!.split(',').map((s) => s.trim()),
+      subject: `Primera Pausa · ${asunto}`,
+      html: `<div style="font-family:Arial,sans-serif;color:#1c1c18;max-width:640px"><h2 style="color:#6b0003">${esc(asunto)}</h2><table style="border-collapse:collapse;font-size:14px">${rows}</table></div>`,
+    }),
+  });
+  if (!res.ok) console.error('Resend error', res.status, await res.text());
+  return res.ok;
+}

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import EmergencyLines from '../components/EmergencyLines.astro';
-import { triage, modalidades, profesionales, site, formatPrice } from '../data/site';
+import { triage, modalidades, profesionales, site, formatPrice, agenda } from '../data/site';
 const opts = [['si', 'Sí'], ['no', 'No'], ['nose', 'No estoy seguro/a']];
 const pros = profesionales.map((p) => ({ id: p.id, nombre: p.nombre }));
 const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minutos, price: m.price }));
@@ -205,6 +205,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
         <span class="font-semibold text-white">Horario</span>
         <div id="slots" class="grid grid-cols-3 gap-2 sm:grid-cols-5" aria-live="polite"></div>
         <p id="agenda-msg" class="text-sm text-ink-soft">Cargando turnos…</p>
+        <p class="text-xs text-ink-soft">Horarios en hora de Argentina.</p>
       </div>
 
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center pt-2">
@@ -242,6 +243,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
 
       <input type="text" name="empresa" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
+      <p id="retencion-msg" class="text-sm text-ink-soft"></p>
       <p id="datos-error" class="hidden rounded-xl border border-[#ff8b57] bg-[#570509] px-4 py-3 text-sm text-[#ffdad5]" role="alert"></p>
       <div class="flex flex-wrap items-center gap-4">
         <button type="submit" class="btn-primary" id="send-btn">Reservar turno</button>
@@ -251,7 +253,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
   </section>
 </Base>
 
-<script define:vars={{ versions: site.legalVersions, contactEmail: site.email, pros, mods }}>
+<script define:vars={{ versions: site.legalVersions, contactEmail: site.email, pros, mods, retencion: { programada: agenda.reservaMin, prioritaria: agenda.reservaPrioritariaMin } }}>
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const startedAt = Date.now();
@@ -273,6 +275,15 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
   if (pm && pm !== 'prioritaria' && mods.some((m) => m.id === pm)) st.modalidad = pm;
   $('modalidad').value = st.modalidad;
   document.querySelector(`input[name=tipo][value=${st.tipo}]`).checked = true;
+
+  // Volvió de Mercado Pago sin completar el pago
+  if (params.get('pago') === 'error') {
+    const m = document.createElement('p');
+    m.className = 'rounded-xl border border-[#ff8b57] bg-[#570509] px-4 py-3 text-sm text-white';
+    m.setAttribute('role', 'alert');
+    m.textContent = 'El pago no se completó y el turno no quedó reservado. Podés volver a elegir un horario.';
+    $('step-triage').prepend(m);
+  }
 
   // Paso 1
   $('step-triage').addEventListener('submit', (e) => {
@@ -365,10 +376,12 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
   };
   $('turno-next').addEventListener('click', () => {
     st.sinTurno = false; $('resumen').innerHTML = resumen();
+    $('retencion-msg').textContent = `Al tocar "Reservar turno" te guardamos el horario ${retencion[st.tipo] ?? retencion.programada} minutos mientras pagás con Mercado Pago. Si no se completa el pago en ese tiempo, el turno se libera.`;
     $('send-btn').textContent = 'Reservar turno'; show('step-datos');
   });
   $('sin-turno').addEventListener('click', () => {
     st.sinTurno = true; $('resumen').innerHTML = resumen();
+    $('retencion-msg').textContent = '';
     $('send-btn').textContent = 'Enviar solicitud'; show('step-datos');
   });
   $('back-turno').addEventListener('click', () => { show('step-turno'); cargar(); });

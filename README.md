@@ -20,6 +20,14 @@ Todo el contenido (textos, precios, modalidades, profesionales, FAQ, preguntas d
 | `PUBLIC_GA_ID` | Google Analytics 4 (opcional) |
 | `PUBLIC_META_PIXEL_ID` | Meta Pixel (opcional) |
 
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | App de Google para leer y escribir la agenda |
+| `GOOGLE_REFRESH_TOKEN` | Se obtiene en `/api/google/conectar?clave=ADMIN_KEY` |
+| `ADMIN_KEY` | Clave para las páginas de administración de `/api/google/…` |
+| `GCAL_ID_1`, `GCAL_ID_2` | Calendario de Primera Pausa de cada profesional (bloques "Disponible" + turnos) |
+| `GCAL_BUSY_1`, `GCAL_BUSY_2` | (Opcional) calendario personal de cada una, compartido como "libre/ocupado" |
+| `MP_ACCESS_TOKEN` | Credencial de Mercado Pago (de prueba `TEST-…` en Preview, de producción en Production) |
+| `MP_WEBHOOK_SECRET` | (Opcional) clave secreta de Webhooks de Mercado Pago para verificar los avisos |
+
 GA y Pixel se cargan **solo en la home y en /gracias**, nunca en el formulario (datos de salud).
 
 ## Desarrollo
@@ -27,3 +35,12 @@ GA y Pixel se cargan **solo en la home y en /gracias**, nunca en el formulario (
 npm install
 npm run dev
 ```
+
+## Agenda y reservas
+- Cada profesional tiene un calendario de Primera Pausa (ID en `GCAL_ID_1` / `GCAL_ID_2`).
+- **Disponibilidad:** todo evento de ese calendario cuyo título empieza con **"Disponible"** es horario reservable. Se puede repetir cada semana y cambiar una semana puntual. La web solo ofrece turnos dentro de esos bloques, sin pisar otros eventos y con el descanso de `agenda.margenMin`.
+- **Reserva:** al reservar se crea "Reservado (pago pendiente)" y se retiene `agenda.reservaMin` minutos (prioritarias: `agenda.reservaPrioritariaMin`). El link de Mercado Pago vence a la misma hora, sin efectivo y en modo aprobado/rechazado.
+- **Pago aprobado:** el aviso de Mercado Pago (`/api/mp-webhook`) confirma el turno, agrega Meet e invita a la persona. Si la retención ya venció: si el horario sigue libre se vuelve a crear; si no, se devuelve el pago (`agenda.pagoTardio`) y se avisa por mail.
+- **Horas por semana:** `/api/google/horas?clave=ADMIN_KEY`.
+- **Liberar reservas vencidas ya:** `/api/google/liberar?clave=ADMIN_KEY` (también se liberan solas cada vez que alguien mira la agenda).
+- En vistas previas protegidas de Vercel, crear el "Protection Bypass for Automation" para que los avisos de Mercado Pago lleguen.

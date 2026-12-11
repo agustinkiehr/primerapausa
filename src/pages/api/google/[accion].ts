@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { env } from '../../../lib/env';
-import { gcal, googleConfigured } from '../../../lib/google';
+import { gcal, googleConfigured, releaseExpiredHolds, evRange } from '../../../lib/google';
+import { profesionales } from '../../../data/site';
+import { agendaDe, calendarIdOf, esDisponible, lunesDe } from '../../../lib/agenda';
 
 export const prerender = false;
 
@@ -9,6 +11,8 @@ export const prerender = false;
 //   /api/google/callback                   → muestra el refresh token para cargarlo en Vercel
 //   /api/google/calendarios?clave=ADMIN_KEY → lista los calendarios (para copiar los IDs)
 //   /api/google/crear-calendario?clave=ADMIN_KEY&nombre=… → crea un calendario de prueba
+//   /api/google/horas?clave=ADMIN_KEY      → horas disponibles y reservadas por semana y profesional
+//   /api/google/liberar?clave=ADMIN_KEY    → borra ya las reservas con pago vencido (también sirve para un cron)
 
 const SCOPE = 'https://www.googleapis.com/auth/calendar';
 const page = (title: string, body: string) =>
@@ -24,7 +28,7 @@ export const GET: APIRoute = async ({ params, url }) => {
 
   // Diagnóstico sin datos sensibles: solo nombres de variables y si coinciden.
   if (params.accion === 'estado') {
-    const nombres = Object.keys(typeof process !== 'undefined' ? process.env : {}).filter((k) => /google|admin|gcal|clave|cliente|secreto|resend|solicitudes|mp_/i.test(k));
+    const nombres = Object.keys(typeof process !== 'undefined' ? process.env : {}).filter((k) => /google|admin|gcal|clave|cliente|secreto|resend|solicitudes|mp_|vercel_automation/i.test(k));
     return Response.json({
       variables_encontradas: nombres,
       GOOGLE_CLIENT_ID: Boolean(env('GOOGLE_CLIENT_ID')),
@@ -81,6 +85,43 @@ export const GET: APIRoute = async ({ params, url }) => {
     const nombre = url.searchParams.get('nombre') || 'Primera Pausa · Psicóloga 2 (prueba)';
     const c = await gcal('/calendars', { method: 'POST', body: JSON.stringify({ summary: nombre, timeZone: 'America/Argentina/Buenos_Aires' }) });
     return page('Calendario creado', `<p>${c.summary}</p><p>ID: <code>${c.id}</code></p>`);
+  }
+
+  if (params.accion === 'liberar') {
+    const ids = [...new Set(profesionales.map(calendarIdOf))];
+    const borrados = await Promise.all(ids.map((id) => releaseExpiredHolds(id).catch(() => 0)));
+    return Response.json({ liberados: borrados.reduce((a, b) => a + b, 0) }, { headers: { 'Cache-Control': 'no-store' } });
+  }
+
+  if (params.accion === 'horas') {
+    const SEM = 7 * 24 * 3600_000;
+    const h = (ms: number) => (ms / 3600_000).toLocaleString('es-AR', { maximumFractionDigits: 1 });
+    const fmt = (t: number) => new Date(t).toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'short' });
+    const semanas = [0, 1, 2].map((i) => lunesDe(Date.now()) + i * SEM);
+    let rows = '';
+    for (const p of profesionales) {
+      for (const ini of semanas) {
+        const fin = ini + SEM;
+        const { bloques, eventos } = await agendaDe(p, ini, fin);
+        const recorte = (s: number, e: number) => Math.max(0, Math.min(e, fin) - Math.max(s, ini));
+        const disp = bloques.reduce((a, b) => a + recorte(b.start, b.end), 0);
+        let conf = 0, pend = 0;
+        for (const ev of eventos) {
+          const est = ev.extendedProperties?.private?.pp_estado;
+          const r = evRange(ev);
+          if (!r || esDisponible(ev) || ev.status === 'cancelled') continue;
+          if (est === 'confirmado') conf += recorte(r.start, r.end);
+          else if (est === 'reservado') pend += recorte(r.start, r.end);
+        }
+        const alerta = disp === 0 ? ' style="color:#b3261e;font-weight:bold"' : '';
+        rows += `<tr><td style="padding:6px 12px 6px 0">${p.nombre}</td><td style="padding:6px 12px 6px 0">${fmt(ini)} al ${fmt(fin - 1)}</td><td${alerta} style="padding:6px 12px 6px 0">${h(disp)} h</td><td style="padding:6px 12px 6px 0">${h(conf)} h</td><td style="padding:6px 0">${h(pend)} h</td></tr>`;
+      }
+    }
+    return page(
+      'Horas por semana',
+      `<p>Horas cargadas como "Disponible" en el calendario de cada profesional y horas ya reservadas.</p>
+       <table style="border-collapse:collapse;font-size:14px"><tr style="text-align:left"><th>Profesional</th><th>Semana</th><th>Disponibles</th><th>Confirmadas</th><th>Pago pendiente</th></tr>${rows}</table>`,
+    );
   }
 
   return new Response('Not found', { status: 404 });
