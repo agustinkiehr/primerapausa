@@ -4,6 +4,8 @@ import { procesarPagoAprobado } from '../../lib/turnos';
 import { avisarEquipo, fechaAR } from '../../lib/solicitud';
 import { env } from '../../lib/env';
 
+import { cargarContenido } from '../../lib/contenido';
+
 export const prerender = false;
 
 /**
@@ -28,6 +30,7 @@ function firmaValida(request: Request, dataId: string) {
 // Mercado Pago avisa cada pago. Consultamos el pago con nuestra credencial
 // (así no dependemos de lo que diga el aviso) y, si está aprobado, confirmamos el turno.
 export const POST: APIRoute = async ({ request, url }) => {
+  await cargarContenido();
   let body: any = {};
   try { body = await request.json(); } catch {}
   const type = body.type ?? url.searchParams.get('type') ?? url.searchParams.get('topic');

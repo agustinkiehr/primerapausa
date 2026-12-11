@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { env } from '../../../lib/env';
 import { gcal, googleConfigured, releaseExpiredHolds, evRange } from '../../../lib/google';
 import { profesionales } from '../../../data/site';
+import { cargarContenido, estadoPanel } from '../../../lib/contenido';
 import { agendaDe, calendarIdOf, esDisponible, lunesDe, resolverCalendarios } from '../../../lib/agenda';
 
 export const prerender = false;
@@ -15,7 +16,8 @@ export const prerender = false;
 //   /api/google/horas?clave=ADMIN_KEY      → horas disponibles y reservadas por semana y profesional
 //   /api/google/liberar?clave=ADMIN_KEY    → borra ya las reservas con pago vencido (también sirve para un cron)
 
-const SCOPE = 'https://www.googleapis.com/auth/calendar';
+// Calendario (agenda) + planilla del panel, solo lectura.
+const SCOPE = 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/spreadsheets.readonly';
 const page = (title: string, body: string) =>
   new Response(
     `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><body style="font-family:system-ui;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5;color:#1c1c18;background:#fcf9f3"><h1 style="color:#6b0003">${title}</h1>${body}</body>`,
@@ -78,6 +80,17 @@ export const GET: APIRoute = async ({ params, url, request }) => {
     return page('Configurar la agenda', `<p>Entorno: <strong>${entorno}</strong> · ${url.host}</p><table style="font-size:14px">${filas}</table>${paso}`);
   };
 
+  async function panel(clave: string) {
+    await cargarContenido(true);
+    if (!estadoPanel.configurado) return `<h2>Panel de edición</h2><p>Sin planilla: cargá <code>PANEL_SHEET_ID</code> en Vercel. Mientras tanto se usan los valores de site.ts.</p>`;
+    if (estadoPanel.error) {
+      const permiso = /403|insufficient|PERMISSION/i.test(estadoPanel.error);
+      return `<h2>Panel de edición</h2><p style="color:#b3261e">✘ No se pudo leer la planilla.</p><p>${permiso ? `La cuenta conectada no tiene permiso para leerla. Compartila con ${'la cuenta conectada'} o volvé a <a href="/api/google/conectar?clave=${clave}">conectar con Google</a> (el permiso de planillas se agregó después).` : estadoPanel.error}</p>`;
+    }
+    const av = estadoPanel.avisos.length ? `<ul style="color:#b3261e">${estadoPanel.avisos.map((a) => `<li>${a}</li>`).join('')}</ul>` : '<p>Sin errores en la planilla.</p>';
+    return `<h2>Panel de edición</h2><p><span style="color:#1b7a3a">✔ Planilla leída</span>. Los cambios se ven en la web en unos 5 minutos.</p>${av}`;
+  }
+
   async function conectado(clave: string) {
     try {
       await resolverCalendarios(true);
@@ -96,6 +109,7 @@ export const GET: APIRoute = async ({ params, url, request }) => {
         <p>Cuenta conectada: <strong>${yo.id}</strong></p>
         <table style="font-size:14px;border-collapse:collapse"><tr style="text-align:left"><th>Profesional</th><th>Calendario</th><th>Estado</th></tr>${filas}</table>
         <p style="color:#7e544d">Cada calendario tiene que estar en esta cuenta o compartido con ella con permiso para "Hacer cambios en eventos".</p>
+        ${await panel(clave)}
         <p><a href="/api/google/horas?clave=${clave}">Horas por semana</a> · <a href="/api/google/calendarios?clave=${clave}">Ver todos los calendarios</a></p>`;
     } catch (e) {
       return `<h2>No se pudo leer Google</h2><p>${String((e as Error).message).slice(0, 300)}</p>

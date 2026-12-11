@@ -5,9 +5,12 @@ import { sigueLibre } from '../../lib/agenda';
 import { gcal } from '../../lib/google';
 import { crearTurno, crearPago, mpConfigured, googleConfigured, TurnoOcupado } from '../../lib/turnos';
 
+import { cargarContenido } from '../../lib/contenido';
+
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request, url }) => {
+  await cargarContenido();
   let d: any;
   try { d = await request.json(); } catch { return new Response('Bad request', { status: 400 }); }
   if (esSpam(d)) return Response.json({ ok: true });

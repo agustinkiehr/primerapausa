@@ -33,6 +33,16 @@ async function accessToken() {
   return cached.token;
 }
 
+/** Llamada autenticada a cualquier API de Google con la cuenta conectada. */
+export async function gapi(url: string, init: RequestInit = {}) {
+  const res = await fetch(url, {
+    ...init,
+    headers: { Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json', ...(init.headers || {}) },
+  });
+  if (!res.ok) throw new GoogleError(res.status, `Google ${res.status}: ${await res.text()}`);
+  return res.status === 204 ? null : res.json();
+}
+
 export async function gcal(path: string, init: RequestInit = {}) {
   const res = await fetch(API + path, {
     ...init,

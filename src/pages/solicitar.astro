@@ -2,6 +2,10 @@
 import Base from '../layouts/Base.astro';
 import EmergencyLines from '../components/EmergencyLines.astro';
 import { triage, modalidades, profesionales, site, formatPrice, agenda } from '../data/site';
+import { cargarContenido, CACHE_PANEL } from '../lib/contenido';
+export const prerender = false;
+await cargarContenido();
+Astro.response.headers.set('Cache-Control', CACHE_PANEL);
 const opts = [['si', 'Sí'], ['no', 'No'], ['nose', 'No estoy seguro/a']];
 const pros = profesionales.map((p) => ({ id: p.id, nombre: p.nombre }));
 const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minutos, price: m.price }));

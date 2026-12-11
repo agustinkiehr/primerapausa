@@ -3,6 +3,8 @@
 Landing de orientación psicológica puntual. Astro + Tailwind, desplegado en Vercel.
 
 ## Editar contenido
+**Panel (recomendado):** la planilla de Google cuyo ID está en `PANEL_SHEET_ID` manda sobre precios, modalidades, preguntas frecuentes y los textos de la portada. La lee la cuenta de Google conectada; los cambios se ven en unos 5 minutos. Si un valor no es válido se usa el de `site.ts`, y `/api/google/configurar` muestra los avisos.
+
 Todo el contenido (textos, precios, modalidades, profesionales, FAQ, preguntas de seguridad y líneas de ayuda) está en **`src/data/site.ts`**. Se edita desde GitHub (ícono del lápiz), se hace commit y Vercel publica solo en ~1 minuto.
 
 - Fotos de las profesionales: subirlas a `public/equipo/` y poner la ruta en `foto` (ej. `/equipo/nombre.jpg`).
@@ -26,6 +28,7 @@ Todo el contenido (textos, precios, modalidades, profesionales, FAQ, preguntas d
 | `GCAL_ID_1`, `GCAL_ID_2` | (Opcional) ID fijo del calendario de cada profesional. Si no están, la web busca el calendario por su nombre (`calendario` en `site.ts`) |
 | `CRON_SECRET` | (Opcional) clave para que el cron de Vercel libere las reservas vencidas cada 10 minutos |
 | `GCAL_BUSY_1`, `GCAL_BUSY_2` | (Opcional) calendario personal de cada una, compartido como "libre/ocupado" |
+| `PANEL_SHEET_ID` | (Opcional) ID de la planilla del panel de edición (precios, modalidades, preguntas y textos) |
 | `MP_ACCESS_TOKEN` | Credencial de Mercado Pago (de prueba `TEST-…` en Preview, de producción en Production) |
 | `MP_WEBHOOK_SECRET` | (Opcional) clave secreta de Webhooks de Mercado Pago para verificar los avisos |
 

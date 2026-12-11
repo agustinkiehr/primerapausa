@@ -2,9 +2,12 @@ import type { APIRoute } from 'astro';
 import { disponibilidad } from '../../lib/agenda';
 import { googleConfigured } from '../../lib/google';
 
+import { cargarContenido } from '../../lib/contenido';
+
 export const prerender = false;
 
 export const GET: APIRoute = async ({ url }) => {
+  await cargarContenido();
   const modalidad = url.searchParams.get('modalidad') || 'estandar';
   const tipo = url.searchParams.get('tipo') === 'prioritaria' || modalidad === 'prioritaria' ? 'prioritaria' : 'programada';
   try {
