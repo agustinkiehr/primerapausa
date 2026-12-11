@@ -41,6 +41,7 @@ npm run dev
 - **Disponibilidad:** todo evento de ese calendario cuyo título empieza con **"Disponible"** es horario reservable. Se puede repetir cada semana y cambiar una semana puntual. La web solo ofrece turnos dentro de esos bloques, sin pisar otros eventos y con el descanso de `agenda.margenMin`.
 - **Reserva:** al reservar se crea "Reservado (pago pendiente)" y se retiene `agenda.reservaMin` minutos (prioritarias: `agenda.reservaPrioritariaMin`). El link de Mercado Pago vence a la misma hora, sin efectivo y en modo aprobado/rechazado.
 - **Pago aprobado:** el aviso de Mercado Pago (`/api/mp-webhook`) confirma el turno, agrega Meet e invita a la persona. Si la retención ya venció: si el horario sigue libre se vuelve a crear; si no, se devuelve el pago (`agenda.pagoTardio`) y se avisa por mail.
+- **Configurar Google en un entorno nuevo (ej. una vista previa):** abrir `/api/google/configurar?clave=ADMIN_KEY`. Muestra qué variables faltan, el URI exacto para autorizar en Google y el botón para conectar.
 - **Horas por semana:** `/api/google/horas?clave=ADMIN_KEY`.
 - **Liberar reservas vencidas ya:** `/api/google/liberar?clave=ADMIN_KEY` (también se liberan solas cada vez que alguien mira la agenda).
 - En vistas previas protegidas de Vercel, crear el "Protection Bypass for Automation" para que los avisos de Mercado Pago lleguen.

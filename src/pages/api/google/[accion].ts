@@ -7,6 +7,7 @@ import { agendaDe, calendarIdOf, esDisponible, lunesDe } from '../../../lib/agen
 export const prerender = false;
 
 // Rutas de administración para conectar Google Calendar.
+//   /api/google/configurar?clave=ADMIN_KEY → guía paso a paso: qué falta y qué URI autorizar en Google
 //   /api/google/conectar?clave=ADMIN_KEY   → pantalla de permiso de Google
 //   /api/google/callback                   → muestra el refresh token para cargarlo en Vercel
 //   /api/google/calendarios?clave=ADMIN_KEY → lista los calendarios (para copiar los IDs)
@@ -39,8 +40,51 @@ export const GET: APIRoute = async ({ params, url }) => {
     }, { headers: { 'Cache-Control': 'no-store' } });
   }
 
+  const ok = (b: boolean) => (b ? '<span style="color:#1b7a3a">✔ cargada</span>' : '<span style="color:#b3261e">✘ falta</span>');
+  const entorno = env('VERCEL_ENV') ?? 'local';
+  const guia = () => {
+    const cid = Boolean(env('GOOGLE_CLIENT_ID'));
+    const sec = Boolean(env('GOOGLE_CLIENT_SECRET'));
+    const tok = Boolean(env('GOOGLE_REFRESH_TOKEN'));
+    const filas = [
+      ['ADMIN_KEY', true],
+      ['GOOGLE_CLIENT_ID', cid],
+      ['GOOGLE_CLIENT_SECRET', sec],
+      ['GOOGLE_REFRESH_TOKEN', tok],
+      ['GCAL_ID_1', Boolean(env('GCAL_ID_1'))],
+      ['GCAL_ID_2', Boolean(env('GCAL_ID_2'))],
+      ['MP_ACCESS_TOKEN', Boolean(env('MP_ACCESS_TOKEN'))],
+    ]
+      .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;font-family:monospace">${k}</td><td>${ok(v as boolean)}</td></tr>`)
+      .join('');
+    const clave = encodeURIComponent(url.searchParams.get('clave') ?? '');
+    const paso = !cid || !sec
+      ? `<h2>Siguiente paso: cliente de Google</h2>
+         <ol>
+           <li>En Google Cloud Console → APIs y servicios → Credenciales, abrí el cliente OAuth de tipo "Aplicación web" que usa la web (o creá uno).</li>
+           <li>En <strong>URI de redireccionamiento autorizados</strong> agregá exactamente:<br><code style="user-select:all">${redirect}</code></li>
+           <li>Copiá el ID de cliente. Para el secreto, tocá "Agregar secreto" y copiá el nuevo (el viejo sigue funcionando para producción).</li>
+           <li>En Vercel cargalos como <code>GOOGLE_CLIENT_ID</code> y <code>GOOGLE_CLIENT_SECRET</code>, solo en el entorno <strong>${entorno}</strong>, y hacé Redeploy.</li>
+           <li>Volvé a abrir esta página.</li>
+         </ol>`
+      : !tok
+        ? `<h2>Siguiente paso: conectar el calendario</h2>
+           <p>Confirmá que en el cliente OAuth está autorizado este URI:<br><code style="user-select:all">${redirect}</code></p>
+           <p><a href="/api/google/conectar?clave=${clave}" style="display:inline-block;background:#6b0003;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Conectar con Google</a></p>
+           <p style="color:#7e544d">Elegí la cuenta de Google de Primera Pausa. Al final te muestra el token para copiar.</p>`
+        : `<h2>Google está conectado</h2>
+           <p><a href="/api/google/calendarios?clave=${clave}">Ver calendarios</a> · <a href="/api/google/crear-calendario?clave=${clave}&nombre=${encodeURIComponent('PP prueba Barbara')}">Crear calendario de prueba</a> · <a href="/api/google/horas?clave=${clave}">Horas por semana</a></p>`;
+    return page('Configurar la agenda', `<p>Entorno: <strong>${entorno}</strong> · ${url.host}</p><table style="font-size:14px">${filas}</table>${paso}`);
+  };
+
+  if (params.accion === 'configurar') {
+    if (!autorizado) return new Response('No autorizado', { status: 401 });
+    return guia();
+  }
+
   if (params.accion === 'conectar') {
     if (!autorizado) return new Response('No autorizado', { status: 401 });
+    if (!env('GOOGLE_CLIENT_ID') || !env('GOOGLE_CLIENT_SECRET')) return guia();
     const q = new URLSearchParams({
       client_id: env('GOOGLE_CLIENT_ID') ?? '',
       redirect_uri: redirect,
@@ -66,14 +110,14 @@ export const GET: APIRoute = async ({ params, url }) => {
     if (!j.refresh_token) return page('No se pudo conectar', `<p>Google no devolvió el token. Detalle: ${String(j.error_description ?? j.error ?? 'desconocido')}</p>`);
     return page(
       'Google Calendar conectado',
-      `<p>Copiá este valor y cargalo en Vercel como variable <strong>GOOGLE_REFRESH_TOKEN</strong>. Después hacé un redeploy.</p>
+      `<p>Copiá este valor y cargalo en Vercel como variable <strong>GOOGLE_REFRESH_TOKEN</strong>, solo en el entorno <strong>${entorno}</strong>. Después hacé un Redeploy y abrí <code>/api/google/configurar?clave=…</code> para seguir.</p>
        <textarea readonly style="width:100%;height:110px;font-family:monospace;padding:8px" onclick="this.select()">${j.refresh_token}</textarea>
        <p style="color:#7e544d">No compartas este valor: da acceso a la agenda conectada.</p>`,
     );
   }
 
   if (!autorizado) return new Response('No autorizado', { status: 401 });
-  if (!googleConfigured()) return page('Falta conectar Google', '<p>Cargá GOOGLE_REFRESH_TOKEN en Vercel y volvé a desplegar.</p>');
+  if (!googleConfigured()) return guia();
 
   if (params.accion === 'calendarios') {
     const j = await gcal('/users/me/calendarList');
