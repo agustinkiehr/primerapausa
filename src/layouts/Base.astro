@@ -36,7 +36,7 @@ const isHome = Astro.url.pathname === '/';
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_AR" />
-    <meta name="theme-color" content="#fcf9f3" />
+    <meta name="theme-color" content="#2b0306" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,17 +60,17 @@ const isHome = Astro.url.pathname === '/';
     )}
   </head>
   <body>
-    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-white">Ir al contenido</a>
-    <header class="fixed inset-x-0 top-0 z-50 border-b border-hairline/60 bg-surface/85 backdrop-blur-md">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-naranja focus:px-4 focus:py-2 focus:text-white">Ir al contenido</a>
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-cabernet bg-noche/95 backdrop-blur-md">
       <div class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 lg:px-12">
         <a href="/" class="flex items-center gap-2.5" aria-label="Primera Pausa, inicio">
           <img src="/favicon.svg" alt="" class="h-8 w-8" />
-          <span class="whitespace-nowrap font-serif text-lg font-semibold tracking-tight text-primary sm:text-xl">Primera Pausa</span>
+          <span class="whitespace-nowrap font-serif text-lg font-semibold tracking-tight text-white sm:text-xl">Primera Pausa</span>
         </a>
         {isHome && (
           <nav class="hidden items-center gap-7 lg:flex" aria-label="Secciones">
             {nav.map(([href, label]) => (
-              <a href={href} class="text-sm font-semibold text-ink-soft transition-colors hover:text-primary">{label}</a>
+              <a href={href} class="text-sm font-semibold text-ink-soft transition-colors hover:text-white">{label}</a>
             ))}
           </nav>
         )}
@@ -85,21 +85,21 @@ const isHome = Astro.url.pathname === '/';
       <slot />
     </main>
 
-    <footer class="bg-primary text-primary-fixed-dim">
+    <footer class="border-t border-cabernet bg-noche text-primary-fixed-dim">
       <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-12 lg:px-12">
         <div class="lg:col-span-5">
           <p class="font-serif text-2xl text-white">Primera Pausa</p>
           <p class="mt-3 max-w-sm text-sm leading-relaxed">Orientación psicológica puntual, online. No es psicoterapia ni un servicio de urgencias.</p>
         </div>
         <div class="lg:col-span-3">
-          <p class="eyebrow !text-secondary-fixed-dim">Contacto</p>
+          <p class="eyebrow !text-naranja-claro">Contacto</p>
           <ul class="mt-3 space-y-2 text-sm">
             <li><a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>
             <li><a class="hover:text-white" href={`https://instagram.com/${site.instagram}`} rel="noopener" target="_blank">@{site.instagram}</a></li>
           </ul>
         </div>
         <div class="lg:col-span-4">
-          <p class="eyebrow !text-secondary-fixed-dim">Si estás en una emergencia</p>
+          <p class="eyebrow !text-naranja-claro">Si estás en una emergencia</p>
           <p class="mt-3 text-sm leading-relaxed">Llamá al <a class="font-semibold text-white underline" href="tel:911">911</a> o a la línea de salud mental <a class="font-semibold text-white underline" href="tel:08009990091">0800-999-0091</a> (gratuita, 24 h).</p>
         </div>
       </div>

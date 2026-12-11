@@ -19,17 +19,17 @@
       theme: {
         extend: {
           colors: {
-            "primary": "#4a0002",
-            "primary-dark": "#360002",
-            "primary-container": "#6b0003",
+            "primary": "#400009",
+            "primary-dark": "#2b0306",
+            "primary-container": "#6f1a2b",
             "on-primary": "#ffffff",
             "terracota": "#d9531e",
             "terracota-light": "#e06d3b",
             "terracota-warm": "#d87444",
-            "surface": "#fcf9f3",
+            "surface": "#400009",
             "on-surface": "#1c1c18",
-            "secondary-container": "#ffc7bf",
-            "secondary-fixed": "#ffdad5",
+            "secondary-container": "#e06d3b",
+            "secondary-fixed": "#ffffff",
             "outline": "#8c716d",
           },
           fontFamily: {
@@ -42,7 +42,7 @@
   </script>
 
   <style is:inline>
-    html, body { margin: 0; padding: 0; background-color: #3d0002; }
+    html, body { margin: 0; padding: 0; background-color: #400009; }
     body { overscroll-behavior: none; }
     ::-webkit-scrollbar { display: none; }
 
@@ -116,13 +116,13 @@
       padding: 1.1rem 1.75rem;
       border-radius: 0px;
       border: 1px solid #ff8b57;
-      box-shadow: 5px 5px 0px rgba(253, 251, 247, 0.22);
+      box-shadow: 5px 5px 0px rgba(255, 255, 255, 0.22);
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-editorial-primary:hover {
       background-color: #e06d3b;
       transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0px rgba(253, 251, 247, 0.4);
+      box-shadow: 7px 7px 0px rgba(255, 255, 255, 0.4);
     }
 
     .btn-editorial-ivory {
@@ -131,8 +131,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 1.25rem;
-      background-color: #fdfbf7;
-      color: #3d0002;
+      background-color: #ffffff;
+      color: #400009;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
       font-size: 0.85rem;
@@ -140,12 +140,12 @@
       text-transform: uppercase;
       padding: 1.1rem 1.75rem;
       border-radius: 0px;
-      border: 1px solid #fdfbf7;
+      border: 1px solid #ffffff;
       box-shadow: 5px 5px 0px #d9531e;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-editorial-ivory:hover {
-      background-color: #ffdad5;
+      background-color: #ffffff;
       transform: translate(-2px, -2px);
       box-shadow: 7px 7px 0px #e06d3b;
     }
@@ -156,7 +156,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1.25rem;
-      background-color: rgba(45, 0, 1, 0.85);
+      background-color: rgba(43, 3, 6, 0.85);
       color: #ffffff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
@@ -200,11 +200,11 @@
     .breath-hold {
       transform: scale(1.38);
       background-color: rgba(224, 109, 59, 0.5);
-      box-shadow: 0 0 65px rgba(255, 199, 191, 0.5);
+      box-shadow: 0 0 65px rgba(255, 255, 255, 0.3);
     }
     .breath-exhale {
       transform: scale(1);
-      background-color: rgba(107, 0, 3, 0.5);
+      background-color: rgba(111, 26, 43, 0.5);
       box-shadow: 0 0 20px rgba(217, 83, 30, 0.15);
     }
 
@@ -216,7 +216,7 @@
       height: 22px;
       border-radius: 0px;
       background: #e06d3b;
-      border: 2px solid #fdfbf7;
+      border: 2px solid #ffffff;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
       transition: transform 0.2s ease;
@@ -226,10 +226,10 @@
     }
   </style>
 </head>
-<body class="bg-[#3d0002] font-sans text-white antialiased selection:bg-terracota selection:text-white pb-20 lg:pb-0">
+<body class="bg-[#400009] font-sans text-white antialiased selection:bg-terracota selection:text-white pb-20 lg:pb-0">
 
 <!-- ==================== HEADER STICKY (Botón que te sigue: MÁS GRANDE, MAYÚSCULA, NARANJA Y CUADRADO) ==================== -->
-<header class="sticky top-0 left-0 w-full z-50 bg-[#2d0001]/95 backdrop-blur-md border-b border-[#78181e] transition-all duration-300">
+<header class="sticky top-0 left-0 w-full z-50 bg-[#2b0306]/95 backdrop-blur-md border-b border-[#8a2b3b] transition-all duration-300">
   <div class="h-20 lg:h-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 flex items-center justify-between gap-6">
     <a class="flex items-center gap-3 shrink-0 group" href="/">
       <div class="w-8 h-8 bg-terracota text-white flex items-center justify-center font-bold tracking-tighter text-xs shadow-sm group-hover:bg-terracota-light transition-colors">
@@ -238,7 +238,7 @@
       <span class="font-serif text-2xl font-bold tracking-tight text-white">Primera Pausa</span>
     </a>
 
-    <nav class="hidden xl:flex items-center gap-7 text-[14px] font-medium text-[#ffdad5]/85">
+    <nav class="hidden xl:flex items-center gap-7 text-[14px] font-medium text-[#ffffff]/85">
       <a class="hover:text-terracota-light transition-colors duration-200" href="#respirar">Pausa</a>
       <a class="hover:text-terracota-light transition-colors duration-200" href="#situaciones">Situaciones</a>
       <a class="hover:text-terracota-light transition-colors duration-200" href="#modalidades">Modalidades y Precios</a>
@@ -250,7 +250,7 @@
 
     <!-- Botón sticky llamativo en naranja terracota, mayúsculas, más grande y cuadrado -->
     <div class="flex items-center gap-4 shrink-0">
-      <a class="inline-flex items-center gap-3 bg-terracota hover:bg-terracota-light text-white text-xs sm:text-sm font-bold uppercase tracking-[0.15em] px-5 sm:px-7 py-3.5 border border-[#ff9d70] shadow-[4px_4px_0px_#fdfbf7] hover:shadow-[6px_6px_0px_#ffffff] hover:-translate-y-0.5 transition-all duration-200" href="/solicitar">
+      <a class="inline-flex items-center gap-3 bg-terracota hover:bg-terracota-light text-white text-xs sm:text-sm font-bold uppercase tracking-[0.15em] px-5 sm:px-7 py-3.5 border border-[#ff9d70] shadow-[4px_4px_0px_#ffffff] hover:shadow-[6px_6px_0px_#ffffff] hover:-translate-y-0.5 transition-all duration-200" href="/solicitar">
         <span>NECESITÁS HABLAR</span>
         <span class="text-base leading-none">⟶</span>
       </a>
@@ -260,15 +260,15 @@
 
 <main class="w-full">
   <!-- ==================== 1. HERO SECTION ==================== -->
-  <section class="relative w-full bg-[#4a0002] text-white overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-[#631014]">
-    <div class="pointer-events-none absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-[#7a060a] blur-[120px] animate-ambient-glow -z-0"></div>
-    <div class="pointer-events-none absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-[#360002] blur-[100px] -z-0"></div>
+  <section class="relative w-full bg-[#5c0b17] text-white overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-[#6f1a2b]">
+    <div class="pointer-events-none absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-[#7a1424] blur-[120px] animate-ambient-glow -z-0"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-[#2b0306] blur-[100px] -z-0"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <!-- Columna Izquierda -->
         <div class="lg:col-span-7 flex flex-col items-start gap-6">
-          <div class="text-[12px] uppercase tracking-[0.22em] text-[#ffdad5]/85 font-semibold border-l-2 border-terracota pl-3">
+          <div class="text-[12px] uppercase tracking-[0.22em] text-[#ffffff]/85 font-semibold border-l-2 border-terracota pl-3">
             ORIENTACIÓN PSICOLÓGICA PUNTUAL
           </div>
 
@@ -283,7 +283,7 @@
             </div>
           </div>
 
-          <p class="hero-cascade-2 font-sans text-base sm:text-lg text-[#ffdad5]/95 font-medium max-w-xl leading-relaxed pt-1">
+          <p class="hero-cascade-2 font-sans text-base sm:text-lg text-[#ffffff]/95 font-medium max-w-xl leading-relaxed pt-1">
             Una conversación profesional para entender mejor lo que te está pasando, ordenar la situación y pensar cómo abordarla.
           </p>
 
@@ -299,15 +299,15 @@
             </a>
           </div>
 
-          <div class="hero-cascade-3 flex items-center gap-2 pt-3 text-xs text-[#ffdad5]/75">
+          <div class="hero-cascade-3 flex items-center gap-2 pt-3 text-xs text-[#ffffff]/75">
             <span>Turnos sujetos a disponibilidad. No es un servicio de emergencia ni guardia.</span>
           </div>
         </div>
 
         <!-- Columna Derecha: "ENTRE TANTAS VOCES" y Cartel "¿qué necesitás vos?" EN FORMATO CUADRADO -->
         <div class="lg:col-span-5 relative flex items-center justify-center">
-          <div class="relative w-full max-w-[460px] aspect-square p-6 sm:p-8 bg-[#3a0002]/85 border border-[#78181e] overflow-hidden flex flex-col justify-between items-center shadow-2xl">
-            <div class="relative z-10 w-full flex flex-wrap justify-between items-center gap-y-2.5 gap-x-4 text-[#ffdad5] font-bold tracking-wider uppercase">
+          <div class="relative w-full max-w-[460px] aspect-square p-6 sm:p-8 bg-[#400009]/85 border border-[#8a2b3b] overflow-hidden flex flex-col justify-between items-center shadow-2xl">
+            <div class="relative z-10 w-full flex flex-wrap justify-between items-center gap-y-2.5 gap-x-4 text-[#ffffff] font-bold tracking-wider uppercase">
               <span class="voice-anim-a text-xs sm:text-sm">“YO EN TU LUGAR...”</span>
               <span class="voice-anim-b text-xs sm:text-sm">“TENÉS QUE DEJARLO”</span>
               <span class="voice-anim-a text-xs" style="animation-delay: 1.2s;">“NO ES PARA TANTO”</span>
@@ -315,17 +315,17 @@
             </div>
 
             <!-- Cartel central estrictamente cuadrado/recto (sin bordes redondeados) -->
-            <div class="relative z-10 text-center px-6 py-8 w-full max-w-[300px] aspect-[4/3] flex flex-col items-center justify-center bg-[#4a0002] border-2 border-[#ffdad5]/35 shadow-[6px_6px_0px_rgba(217,83,30,0.45)] my-2">
-              <span class="text-[11px] uppercase tracking-[0.25em] text-[#ffdad5]/85 font-semibold block mb-2">
+            <div class="relative z-10 text-center px-6 py-8 w-full max-w-[300px] aspect-[4/3] flex flex-col items-center justify-center bg-[#400009] border-2 border-[#ffffff]/35 shadow-[6px_6px_0px_rgba(217,83,30,0.45)] my-2">
+              <span class="text-[11px] uppercase tracking-[0.25em] text-[#ffffff]/85 font-semibold block mb-2">
                 ENTRE TANTAS VOCES
               </span>
-              <h2 class="font-serif italic text-3xl sm:text-4xl text-[#ffc7bf] font-medium leading-tight">
+              <h2 class="font-serif italic text-3xl sm:text-4xl text-[#e06d3b] font-medium leading-tight">
                 ¿qué necesitás vos?
               </h2>
               <div class="w-12 h-0.5 bg-terracota mx-auto mt-4"></div>
             </div>
 
-            <div class="relative z-10 w-full flex flex-wrap justify-between items-center gap-y-2.5 gap-x-4 text-[#ffdad5] font-bold tracking-wider uppercase">
+            <div class="relative z-10 w-full flex flex-wrap justify-between items-center gap-y-2.5 gap-x-4 text-[#ffffff] font-bold tracking-wider uppercase">
               <span class="voice-anim-b text-xs sm:text-sm" style="animation-delay: 0.5s;">“DEBERÍAS HABLARLO”</span>
               <span class="voice-anim-a text-xs sm:text-sm" style="animation-delay: 1.5s;">“PENSÁ EN VOS”</span>
               <span class="voice-anim-b text-xs sm:text-sm ml-auto" style="animation-delay: 2.1s;">“NO LE DES TANTAS VUELTAS”</span>
@@ -337,9 +337,9 @@
   </section>
 
   <!-- ==================== 1.B MÓDULO RECUPERADO: "RESPIRAR CONMIGO" ==================== -->
-  <section class="w-full bg-[#2c0002] border-b border-[#631014] py-12 sm:py-16 text-white" id="respirar">
+  <section class="w-full bg-[#2b0306] border-b border-[#6f1a2b] py-12 sm:py-16 text-white" id="respirar">
     <div class="max-w-5xl mx-auto px-6 lg:px-12">
-      <div class="bg-[#3d0002] border border-[#78181e] p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl reveal-init">
+      <div class="bg-[#400009] border border-[#8a2b3b] p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl reveal-init">
         <div class="flex flex-col gap-2.5 max-w-lg text-center md:text-left">
           <span class="text-[11px] uppercase tracking-[0.22em] text-terracota-light font-bold">
             ANTES DE SEGUIR, UNA PAUSA
@@ -347,7 +347,7 @@
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
             Tomate un instante
           </h2>
-          <p class="text-sm sm:text-base text-[#ffdad5]/85 leading-relaxed" id="breath-instruction">
+          <p class="text-sm sm:text-base text-[#ffffff]/85 leading-relaxed" id="breath-instruction">
             Inhalá, sostené y soltá el aire, 4 segundos cada vez. Un minuto para bajar el ruido antes de leer.
           </p>
           <div class="pt-3 flex justify-center md:justify-start">
@@ -361,7 +361,7 @@
         <!-- Círculo visual de respiración guiada -->
         <div class="relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center shrink-0">
           <div id="breath-circle" class="breath-orb breath-exhale w-28 h-28 rounded-full border border-terracota-light/60 flex flex-col items-center justify-center text-center p-3">
-            <span id="breath-phase-label" class="font-serif italic text-lg text-[#ffc7bf] leading-none">Pausa</span>
+            <span id="breath-phase-label" class="font-serif italic text-lg text-[#e06d3b] leading-none">Pausa</span>
             <span id="breath-timer" class="text-xs font-bold tracking-widest text-white/80 mt-1 uppercase">4 seg</span>
           </div>
         </div>
@@ -370,18 +370,18 @@
   </section>
 
   <!-- ==================== 2. SECCIÓN: SITUACIONES (Textos y tipografía corregidos) ==================== -->
-  <section class="w-full bg-[#3d0002] text-white py-20 lg:py-28 relative overflow-hidden border-b border-[#631014]" id="situaciones">
+  <section class="w-full bg-[#400009] text-white py-20 lg:py-28 relative overflow-hidden border-b border-[#6f1a2b]" id="situaciones">
     <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-14">
       <!-- Cambio solicitado: "alguien que sepa escuchar y ordenar" -->
       <div class="max-w-3xl reveal-init">
-        <p class="font-sans text-2xl sm:text-3xl text-[#ffdad5] leading-snug font-semibold tracking-tight">
+        <p class="font-sans text-2xl sm:text-3xl text-[#ffffff] leading-snug font-semibold tracking-tight">
           Hay situaciones que no necesitan un tratamiento, sino una conversación a tiempo con alguien que sepa escuchar y ordenar.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
         <!-- Tarjeta 1: VÍNCULOS (Tipografía cambiada a font-serif igual a "¿En qué situaciones podemos orientarte?") -->
-        <a href="/solicitar" class="relative bg-[#4e0205] p-8 border border-[#78181e] flex flex-col justify-between min-h-[250px] shadow-lg overflow-hidden group hover:border-terracota transition-all duration-300 reveal-init">
+        <a href="/solicitar" class="relative bg-[#5c0b17] p-8 border border-[#8a2b3b] flex flex-col justify-between min-h-[250px] shadow-lg overflow-hidden group hover:border-terracota transition-all duration-300 reveal-init">
           <div class="absolute -top-4 -left-2 font-serif text-[110px] font-bold text-white/5 select-none pointer-events-none group-hover:text-white/10 transition-colors">
             01
           </div>
@@ -397,14 +397,14 @@
               “Discutí con mi pareja y no sé qué hacer.”
             </p>
           </div>
-          <div class="relative z-10 pt-4 flex items-center gap-2 text-xs text-[#ffdad5]/80">
+          <div class="relative z-10 pt-4 flex items-center gap-2 text-xs text-[#ffffff]/80">
             <span class="text-terracota font-bold">→</span>
             <span>Desarmar la escalada y clarificar límites saludables</span>
           </div>
         </a>
 
         <!-- Tarjeta 2: DECISIONES (Cambio solicitado: "trabadísima/o" + font-serif) -->
-        <a href="/solicitar" class="relative bg-[#4e0205] p-8 border border-[#78181e] flex flex-col justify-between min-h-[250px] shadow-lg overflow-hidden group hover:border-terracota transition-all duration-300 reveal-init" style="transition-delay: 100ms;">
+        <a href="/solicitar" class="relative bg-[#5c0b17] p-8 border border-[#8a2b3b] flex flex-col justify-between min-h-[250px] shadow-lg overflow-hidden group hover:border-terracota transition-all duration-300 reveal-init" style="transition-delay: 100ms;">
           <div class="absolute -top-4 -left-2 font-serif text-[110px] font-bold text-white/5 select-none pointer-events-none group-hover:text-white/10 transition-colors">
             02
           </div>
@@ -420,14 +420,14 @@
               “Tengo que tomar una decisión importante y estoy trabadísima/o.”
             </p>
           </div>
-          <div class="relative z-10 pt-4 flex items-center gap-2 text-xs text-[#ffdad5]/80">
+          <div class="relative z-10 pt-4 flex items-center gap-2 text-xs text-[#ffffff]/80">
             <span class="text-terracota font-bold">→</span>
             <span>Mitigar la parálisis y ordenar alternativas posibles</span>
           </div>
         </a>
 
         <!-- Tarjeta 3: TRABAJO (font-serif igual a "¿En qué situaciones podemos orientarte?") -->
-        <a href="/solicitar" class="relative bg-[#4e0205] p-8 border border-[#78181e] flex flex-col justify-between min-h-[250px] shadow-lg overflow-hidden group hover:border-terracota transition-all duration-300 reveal-init" style="transition-delay: 200ms;">
+        <a href="/solicitar" class="relative bg-[#5c0b17] p-8 border border-[#8a2b3b] flex flex-col justify-between min-h-[250px] shadow-lg overflow-hidden group hover:border-terracota transition-all duration-300 reveal-init" style="transition-delay: 200ms;">
           <div class="absolute -top-4 -left-2 font-serif text-[110px] font-bold text-white/5 select-none pointer-events-none group-hover:text-white/10 transition-colors">
             03
           </div>
@@ -443,23 +443,23 @@
               “Pasó algo en el trabajo y no puedo dejar de pensarlo.”
             </p>
           </div>
-          <div class="relative z-10 pt-4 flex items-center gap-2 text-xs text-[#ffdad5]/80">
+          <div class="relative z-10 pt-4 flex items-center gap-2 text-xs text-[#ffffff]/80">
             <span class="text-terracota font-bold">→</span>
             <span>Despejar la rumia y recuperar serenidad operativa</span>
           </div>
         </a>
       </div>
 
-      <div class="bg-[#2c0002]/80 p-8 lg:p-12 border border-[#6b151a] flex flex-col lg:flex-row gap-8 lg:gap-16 items-start justify-between reveal-init">
+      <div class="bg-[#2b0306]/80 p-8 lg:p-12 border border-[#6f1a2b] flex flex-col lg:flex-row gap-8 lg:gap-16 items-start justify-between reveal-init">
         <div class="max-w-md flex flex-col gap-3">
           <h4 class="font-serif text-2xl lg:text-3xl font-bold text-white leading-tight">
             ¿En qué situaciones podemos orientarte?
           </h4>
-          <p class="text-sm text-[#ffdad5]/75">
+          <p class="text-sm text-[#ffffff]/75">
             Algunos ejemplos de lo que suele traer a una Primera Pausa:
           </p>
         </div>
-        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base text-[#ffdad5]">
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base text-[#ffffff]">
           <div class="flex items-start gap-3">
             <span class="text-terracota font-bold text-lg select-none">→</span>
             <span>Algo que pasó hoy y necesitás pensar.</span>
@@ -490,32 +490,32 @@
   </section>
 
   <!-- ==================== 3. MODALIDADES Y PRECIOS (ADELANTADO ARRIBA PARA NO CORTAR EL ENTUSIASMO) ==================== -->
-  <section class="w-full bg-[#4a0002] text-white py-20 lg:py-28 border-b border-[#631014]" id="modalidades">
+  <section class="w-full bg-[#5c0b17] text-white py-20 lg:py-28 border-b border-[#6f1a2b]" id="modalidades">
     <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
       <div class="text-center max-w-2xl mx-auto flex flex-col gap-3 reveal-init">
         <span class="text-xs uppercase tracking-widest text-terracota-light font-semibold">MODALIDADES A MEDIDA</span>
         <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-bold">
           Elegí el espacio de pausa que necesitás
         </h2>
-        <p class="text-sm sm:text-base text-[#ffdad5]/85">
+        <p class="text-sm sm:text-base text-[#ffffff]/85">
           Tarifas transparentes en pesos argentinos, sin suscripciones obligatorias ni letra chica.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
         <!-- Card 1: Breve -->
-        <div class="bg-[#3d0002] p-8 flex flex-col justify-between gap-8 shadow-lg hover:-translate-y-2 transition-all duration-300 border border-[#78181e] reveal-init" id="card-breve">
+        <div class="bg-[#400009] p-8 flex flex-col justify-between gap-8 shadow-lg hover:-translate-y-2 transition-all duration-300 border border-[#8a2b3b] reveal-init" id="card-breve">
           <div class="flex flex-col gap-4">
             <span class="text-xs font-semibold text-terracota-light uppercase tracking-wider">30 minutos</span>
             <div class="font-serif text-2xl font-bold text-white">Pausa Breve</div>
             <div class="flex items-baseline gap-1">
               <span class="font-serif text-4xl text-white font-bold">$45.000</span>
-              <span class="text-xs text-[#ffdad5]/70">ARS</span>
+              <span class="text-xs text-[#ffffff]/70">ARS</span>
             </div>
-            <p class="text-xs text-[#ffdad5]/85 pt-2 leading-relaxed">
+            <p class="text-xs text-[#ffffff]/85 pt-2 leading-relaxed">
               Un espacio breve para conversar sobre una situación puntual, ordenar lo que te está pasando y pensar cómo seguir.
             </p>
-            <ul class="flex flex-col gap-2.5 pt-4 text-xs text-[#ffdad5]">
+            <ul class="flex flex-col gap-2.5 pt-4 text-xs text-[#ffffff]">
               <li class="flex items-center gap-2">
                 <span class="text-terracota-light font-bold">✓</span>
                 <span>1 consulta online individual</span>
@@ -537,18 +537,18 @@
         </div>
 
         <!-- Card 2: Estándar (Más Elegida) -->
-        <div class="bg-[#570509] p-8 flex flex-col justify-between gap-8 shadow-[0_12px_40px_rgba(0,0,0,0.35)] relative hover:-translate-y-2 transition-all duration-300 border-2 border-terracota reveal-init" id="card-estandar" style="transition-delay: 100ms;">
+        <div class="bg-[#6f1a2b] p-8 flex flex-col justify-between gap-8 shadow-[0_12px_40px_rgba(0,0,0,0.35)] relative hover:-translate-y-2 transition-all duration-300 border-2 border-terracota reveal-init" id="card-estandar" style="transition-delay: 100ms;">
           <div class="absolute -top-3.5 left-6 bg-terracota text-white px-4 py-1 text-[11px] font-bold uppercase tracking-wider shadow-md">
             Más elegida
           </div>
           <div class="flex flex-col gap-4">
-            <span class="text-xs font-semibold text-[#ffc7bf] uppercase tracking-wider">60 minutos</span>
+            <span class="text-xs font-semibold text-[#e06d3b] uppercase tracking-wider">60 minutos</span>
             <div class="font-serif text-2xl font-bold text-white">Pausa Estándar</div>
             <div class="flex items-baseline gap-1">
               <span class="font-serif text-4xl text-white font-bold">$70.000</span>
-              <span class="text-xs text-[#ffdad5]/70">ARS</span>
+              <span class="text-xs text-[#ffffff]/70">ARS</span>
             </div>
-            <p class="text-xs text-[#ffdad5]/90 pt-2 leading-relaxed">
+            <p class="text-xs text-[#ffffff]/90 pt-2 leading-relaxed">
               Un espacio para desarrollar con mayor amplitud lo que estás viviendo, ordenar la situación y explorar las opciones disponibles.
             </p>
             <ul class="flex flex-col gap-2.5 pt-4 text-xs text-white">
@@ -573,18 +573,18 @@
         </div>
 
         <!-- Card 3: Extendida -->
-        <div class="bg-[#3d0002] p-8 flex flex-col justify-between gap-8 shadow-lg hover:-translate-y-2 transition-all duration-300 border border-[#78181e] reveal-init" id="card-extendida" style="transition-delay: 200ms;">
+        <div class="bg-[#400009] p-8 flex flex-col justify-between gap-8 shadow-lg hover:-translate-y-2 transition-all duration-300 border border-[#8a2b3b] reveal-init" id="card-extendida" style="transition-delay: 200ms;">
           <div class="flex flex-col gap-4">
             <span class="text-xs font-semibold text-terracota-light uppercase tracking-wider">90 minutos</span>
             <div class="font-serif text-2xl font-bold text-white">Pausa Extendida</div>
             <div class="flex items-baseline gap-1">
               <span class="font-serif text-4xl text-white font-bold">$90.000</span>
-              <span class="text-xs text-[#ffdad5]/70">ARS</span>
+              <span class="text-xs text-[#ffffff]/70">ARS</span>
             </div>
-            <p class="text-xs text-[#ffdad5]/85 pt-2 leading-relaxed">
+            <p class="text-xs text-[#ffffff]/85 pt-2 leading-relaxed">
               Una consulta con más tiempo para abordar situaciones que requieren mayor desarrollo y profundización durante el encuentro.
             </p>
-            <ul class="flex flex-col gap-2.5 pt-4 text-xs text-[#ffdad5]">
+            <ul class="flex flex-col gap-2.5 pt-4 text-xs text-[#ffffff]">
               <li class="flex items-center gap-2">
                 <span class="text-terracota-light font-bold">✓</span>
                 <span>1 sesión profunda de 90 min</span>
@@ -606,7 +606,7 @@
         </div>
 
         <!-- Card 4: Prioritaria -->
-        <div class="bg-[#2c0002] p-8 flex flex-col justify-between gap-8 shadow-lg relative hover:-translate-y-2 transition-all duration-300 border border-terracota/70 reveal-init" id="card-prioritaria" style="transition-delay: 300ms;">
+        <div class="bg-[#2b0306] p-8 flex flex-col justify-between gap-8 shadow-lg relative hover:-translate-y-2 transition-all duration-300 border border-terracota/70 reveal-init" id="card-prioritaria" style="transition-delay: 300ms;">
           <div class="flex flex-col gap-4">
             <div class="inline-flex items-center px-3 py-1 bg-terracota text-white w-fit text-[11px] font-bold uppercase tracking-wider">
               <span>Prioridad &lt;24hs</span>
@@ -614,12 +614,12 @@
             <div class="font-serif text-2xl font-bold text-white">Pausa Prioritaria</div>
             <div class="flex items-baseline gap-1">
               <span class="font-serif text-4xl text-white font-bold">$95.000</span>
-              <span class="text-xs text-[#ffdad5]/70">ARS</span>
+              <span class="text-xs text-[#ffffff]/70">ARS</span>
             </div>
-            <p class="text-xs text-[#ffdad5]/85 pt-2 leading-relaxed">
+            <p class="text-xs text-[#ffffff]/85 pt-2 leading-relaxed">
               Para cuando necesitás conversar una situación sin esperar a la disponibilidad habitual. Acceso prioritario dentro de las próximas 24 horas.
             </p>
-            <ul class="flex flex-col gap-2.5 pt-4 text-xs text-[#ffdad5]">
+            <ul class="flex flex-col gap-2.5 pt-4 text-xs text-[#ffffff]">
               <li class="flex items-center gap-2">
                 <span class="text-terracota-light font-bold">✓</span>
                 <span>Asignación prioritaria (&lt;24hs)</span>
@@ -644,34 +644,34 @@
   </section>
 
   <!-- ==================== 4. MEDIDOR DE PESO EMOCIONAL (GUÍA PARA ELEGIR DURACIÓN) ==================== -->
-  <section class="w-full bg-[#3d0002] border-b border-[#6b151a] py-16 lg:py-24 text-white" id="termometro">
+  <section class="w-full bg-[#400009] border-b border-[#6f1a2b] py-16 lg:py-24 text-white" id="termometro">
     <div class="max-w-4xl mx-auto px-6 lg:px-12 flex flex-col items-center gap-10">
       <div class="text-center flex flex-col items-center gap-3 reveal-init">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-[#570509] text-[#ffdad5] border border-[#7d171d]">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-[#5c0b17] text-[#ffffff] border border-[#8a2b3b]">
           <span class="text-xs uppercase tracking-wider font-semibold">¿No sabés qué modalidad elegir?</span>
         </div>
         <h2 class="font-serif text-3xl sm:text-4xl text-white font-bold">
           Medidor de Peso Emocional
         </h2>
-        <p class="text-sm sm:text-base text-[#ffdad5]/85 max-w-xl">
+        <p class="text-sm sm:text-base text-[#ffffff]/85 max-w-xl">
           Deslizá el control para identificar el peso de lo que estás sosteniendo hoy y recibir una recomendación a tu medida.
         </p>
       </div>
 
-      <div class="w-full bg-[#4a0002] p-8 lg:p-10 shadow-[0_12px_36px_rgba(0,0,0,0.3)] border border-[#78181e] flex flex-col gap-8 reveal-init">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#6b151a] pb-5">
+      <div class="w-full bg-[#5c0b17] p-8 lg:p-10 shadow-[0_12px_36px_rgba(0,0,0,0.3)] border border-[#8a2b3b] flex flex-col gap-8 reveal-init">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#6f1a2b] pb-5">
           <div class="flex flex-col">
-            <span class="text-xs text-[#ffdad5]/70 uppercase tracking-wider">Estado actual percibido</span>
+            <span class="text-xs text-[#ffffff]/70 uppercase tracking-wider">Estado actual percibido</span>
             <span class="font-serif text-2xl text-white font-bold" id="slider-level-title">Nivel 2: Rumia mental</span>
           </div>
-          <div class="self-start sm:self-auto px-4 py-1.5 bg-[#570509] text-[#ffc7bf] text-xs sm:text-sm font-semibold border border-[#7d171d]" id="slider-intensity-badge">
+          <div class="self-start sm:self-auto px-4 py-1.5 bg-[#6f1a2b] text-[#e06d3b] text-xs sm:text-sm font-semibold border border-[#8a2b3b]" id="slider-intensity-badge">
             Fricción incipiente
           </div>
         </div>
 
         <div class="flex flex-col gap-4">
-          <input aria-label="Nivel de Carga Mental" class="w-full h-2.5 bg-[#2c0002] appearance-none cursor-pointer accent-terracota" id="mental-load-slider" max="5" min="1" step="1" type="range" value="2"/>
-          <div class="flex justify-between items-center px-1 text-xs text-[#ffdad5]/70 select-none">
+          <input aria-label="Nivel de Carga Mental" class="w-full h-2.5 bg-[#2b0306] appearance-none cursor-pointer accent-terracota" id="mental-load-slider" max="5" min="1" step="1" type="range" value="2"/>
+          <div class="flex justify-between items-center px-1 text-xs text-[#ffffff]/70 select-none">
             <button class="slider-tick-btn hover:text-white transition-colors text-left" data-val="1" type="button">1. Ligero</button>
             <button class="slider-tick-btn hover:text-white transition-colors text-center font-bold text-terracota-light" data-val="2" type="button">2. Rumia</button>
             <button class="slider-tick-btn hover:text-white transition-colors text-center" data-val="3" type="button">3. Trabada/o</button>
@@ -680,10 +680,10 @@
           </div>
         </div>
 
-        <div class="bg-[#3d0002] p-6 border border-[#78181e] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-all duration-300">
+        <div class="bg-[#400009] p-6 border border-[#8a2b3b] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-all duration-300">
           <div class="flex flex-col gap-1">
             <span class="text-xs text-terracota-light font-bold uppercase tracking-wider" id="slider-suggestion-tag">Sugerencia: Pausa Breve (30 min) o Estándar</span>
-            <p class="text-sm text-[#ffdad5] leading-relaxed" id="slider-message-text">
+            <p class="text-sm text-[#ffffff] leading-relaxed" id="slider-message-text">
               “A veces solo hace falta desenredar un pensamiento recurrente antes de que crezca. Una conversación a tiempo devuelve el control.”
             </p>
           </div>
@@ -697,11 +697,11 @@
   </section>
 
   <!-- ==================== 5. ¿QUÉ PODEMOS TRABAJAR? (REUBICADO DEBAJO DE LOS PRECIOS) ==================== -->
-  <section class="w-full bg-[#4a0002] text-white py-20 lg:py-28 relative overflow-hidden border-b border-[#6b151a]" id="que-trabajamos">
+  <section class="w-full bg-[#5c0b17] text-white py-20 lg:py-28 relative overflow-hidden border-b border-[#6f1a2b]" id="que-trabajamos">
     <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 reveal-init">
         <div class="max-w-2xl flex flex-col gap-2">
-          <span class="text-[12px] uppercase tracking-[0.2em] text-[#ffdad5]/75 font-semibold">
+          <span class="text-[12px] uppercase tracking-[0.2em] text-[#ffffff]/75 font-semibold">
             UNA CONVERSACIÓN CON FOCO
           </span>
           <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
@@ -711,7 +711,7 @@
             </span>
           </h2>
         </div>
-        <p class="text-sm sm:text-base text-[#ffdad5]/85 max-w-md leading-relaxed">
+        <p class="text-sm sm:text-base text-[#ffffff]/85 max-w-md leading-relaxed">
           Según la situación, la conversación puede ayudarnos a distinguir, clarificar, ordenar y considerar alternativas.
         </p>
       </div>
@@ -719,63 +719,63 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-8 flex flex-col gap-8 relative reveal-init">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 relative">
-            <div class="relative p-6 bg-[#570509]/80 border border-[#7d171d] hover:border-terracota transition-all duration-300">
+            <div class="relative p-6 bg-[#6f1a2b]/80 border border-[#8a2b3b] hover:border-terracota transition-all duration-300">
               <div class="flex items-center gap-2.5 mb-2">
                 <span class="w-2.5 h-2.5 bg-terracota"></span>
                 <span class="font-serif text-lg font-bold tracking-wide text-white uppercase">
                   DISTINGUIR
                 </span>
               </div>
-              <p class="text-sm text-[#ffdad5]/85 leading-relaxed">
+              <p class="text-sm text-[#ffffff]/85 leading-relaxed">
                 Qué está influyendo en la situación.
               </p>
             </div>
 
-            <div class="relative p-6 bg-[#570509]/80 border border-[#7d171d] hover:border-terracota transition-all duration-300">
+            <div class="relative p-6 bg-[#6f1a2b]/80 border border-[#8a2b3b] hover:border-terracota transition-all duration-300">
               <div class="flex items-center gap-2.5 mb-2">
                 <span class="w-2.5 h-2.5 bg-terracota"></span>
                 <span class="font-serif text-lg font-bold tracking-wide text-white uppercase">
                   CLARIFICAR
                 </span>
               </div>
-              <p class="text-sm text-[#ffdad5]/85 leading-relaxed">
+              <p class="text-sm text-[#ffffff]/85 leading-relaxed">
                 Qué necesitás en este momento.
               </p>
             </div>
 
-            <div class="relative p-6 bg-[#570509]/80 border border-[#7d171d] hover:border-terracota transition-all duration-300">
+            <div class="relative p-6 bg-[#6f1a2b]/80 border border-[#8a2b3b] hover:border-terracota transition-all duration-300">
               <div class="flex items-center gap-2.5 mb-2">
                 <span class="w-2.5 h-2.5 bg-terracota"></span>
                 <span class="font-serif text-lg font-bold tracking-wide text-white uppercase">
                   ORDENAR
                 </span>
               </div>
-              <p class="text-sm text-[#ffdad5]/85 leading-relaxed">
+              <p class="text-sm text-[#ffffff]/85 leading-relaxed">
                 Lo que te está pasando para pensarlo con mayor claridad.
               </p>
             </div>
 
-            <div class="relative p-6 bg-[#570509]/80 border border-[#7d171d] hover:border-terracota transition-all duration-300">
+            <div class="relative p-6 bg-[#6f1a2b]/80 border border-[#8a2b3b] hover:border-terracota transition-all duration-300">
               <div class="flex items-center gap-2.5 mb-2">
                 <span class="w-2.5 h-2.5 bg-terracota"></span>
                 <span class="font-serif text-lg font-bold tracking-wide text-white uppercase">
                   CONSIDERAR OPCIONES
                 </span>
               </div>
-              <p class="text-sm text-[#ffdad5]/85 leading-relaxed">
+              <p class="text-sm text-[#ffffff]/85 leading-relaxed">
                 Qué alternativas aparecen frente a la situación.
               </p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2 text-xs text-[#ffdad5]/65 pt-2">
+          <div class="flex items-center gap-2 text-xs text-[#ffffff]/65 pt-2">
             <span>Movimientos orientativos: no siempre aparecen todos ni en este orden.</span>
           </div>
         </div>
 
         <div class="lg:col-span-4 relative flex justify-center reveal-init" style="transition-delay: 150ms;">
-          <div class="relative w-full max-w-sm bg-terracota text-white p-8 sm:p-10 shadow-[8px_8px_0px_rgba(45,0,1,0.75)] border border-[#ff8b57]">
-            <div class="text-[11px] font-bold tracking-[0.2em] text-[#ffdad5] uppercase mb-3">
+          <div class="relative w-full max-w-sm bg-terracota text-white p-8 sm:p-10 shadow-[8px_8px_0px_rgba(43,3,6,0.75)] border border-[#ff8b57]">
+            <div class="text-[11px] font-bold tracking-[0.2em] text-[#ffffff] uppercase mb-3">
               ORIENTACIÓN PRÁCTICA
             </div>
             <h3 class="font-serif font-black text-2xl sm:text-3xl leading-tight uppercase tracking-tight text-white mb-4">
@@ -791,10 +791,10 @@
   </section>
 
   <!-- ==================== 6. CÓMO FUNCIONA / FORMULARIO ==================== -->
-  <section class="w-full bg-[#3d0002] text-white py-20 lg:py-28 relative overflow-hidden border-b border-[#6b151a]" id="como-funciona">
+  <section class="w-full bg-[#400009] text-white py-20 lg:py-28 relative overflow-hidden border-b border-[#6f1a2b]" id="como-funciona">
     <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-14">
       <div class="flex flex-col gap-3 max-w-4xl reveal-init">
-        <span class="text-[12px] uppercase tracking-[0.2em] text-[#ffdad5]/75 font-semibold">
+        <span class="text-[12px] uppercase tracking-[0.2em] text-[#ffffff]/75 font-semibold">
           CÓMO FUNCIONA
         </span>
         <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
@@ -802,7 +802,7 @@
           <span class="italic text-terracota-light font-normal"> SOLO TENÉS QUE </span>
           LLENAR UN <span class="italic text-white">FORMULARIO.</span>
         </h2>
-        <p class="text-base sm:text-lg text-[#ffdad5]/90 max-w-xl pt-2">
+        <p class="text-base sm:text-lg text-[#ffffff]/90 max-w-xl pt-2">
           Es breve y nos ayuda a entender qué necesitás. Después, te guiamos en cada paso.
         </p>
         <div class="pt-4">
@@ -877,7 +877,7 @@
           </div>
         </div>
 
-        <div class="pt-10 text-xs sm:text-sm text-[#ffdad5]/65 max-w-3xl leading-relaxed">
+        <div class="pt-10 text-xs sm:text-sm text-[#ffffff]/65 max-w-3xl leading-relaxed">
           Completar el formulario no confirma la consulta. Si consideramos que Primera Pausa puede ayudarte, te contactamos para coordinar.
         </div>
       </div>
@@ -885,20 +885,20 @@
   </section>
 
   <!-- ==================== 7. QUIÉNES SOMOS ==================== -->
-  <section class="w-full bg-[#4a0002] py-20 lg:py-28 text-white border-b border-[#6b151a]" id="quienes-somos">
+  <section class="w-full bg-[#5c0b17] py-20 lg:py-28 text-white border-b border-[#6f1a2b]" id="quienes-somos">
     <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
       <div class="max-w-2xl flex flex-col gap-3 reveal-init">
         <span class="text-xs uppercase tracking-widest text-terracota-light font-semibold">RIGOR CLÍNICO &amp; CERCANÍA</span>
         <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-bold">
           Las profesionales detrás de tu pausa
         </h2>
-        <p class="text-sm sm:text-base text-[#ffdad5]/85">
+        <p class="text-sm sm:text-base text-[#ffffff]/85">
           Formación universitaria en la UBA, años de práctica en consultorio y una vocación centrada en la claridad y el respeto.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-        <div class="bg-[#3d0002] p-8 lg:p-10 flex flex-col sm:flex-row gap-8 items-start shadow-lg border border-[#78181e] hover:-translate-y-1 transition-all duration-300 reveal-init">
+        <div class="bg-[#400009] p-8 lg:p-10 flex flex-col sm:flex-row gap-8 items-start shadow-lg border border-[#8a2b3b] hover:-translate-y-1 transition-all duration-300 reveal-init">
           <div class="relative shrink-0 overflow-hidden border-2 border-terracota/60">
             <img alt="Lic. Clara Benítez" class="w-28 h-28 sm:w-36 sm:h-36 object-cover shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBS5NjhThD2YkMUvLEILXeIffUuWTv5WG1SlMkNvFJaOkIW3JGJ2DA_lCuPjwN4PrHkP6pWfc8aNkzjrQbl2RigLVLcoaT5isFPMVAdyUfCfHnU1H9ycEJIKCzjC1t0dqiVC32DngysyTL-EjRWFI5kKsT5B-xHbYgqfqSU9UZF_pGliOzXl1VqzalYxWPVFUNAj49kCuaI3emL9RFgei32IW5I6vbTsRdjhHF6yCtuE1Jl0QiygXWHuIVA"/>
           </div>
@@ -907,13 +907,13 @@
               <h3 class="font-serif text-2xl font-bold text-white">Lic. Clara Benítez</h3>
               <p class="text-xs font-semibold text-terracota-light tracking-wide mt-0.5">MN 48.921 • MP 73.104</p>
             </div>
-            <p class="text-xs sm:text-sm text-[#ffdad5]/85 leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#ffffff]/85 leading-relaxed">
               Psicóloga graduada en la Universidad de Buenos Aires (UBA) con más de 12 años acompañando procesos de toma de decisión, crisis vitales y gestión del estrés. Su enfoque combina herramientas orientadas a la acción y a la recuperación de la serenidad.
             </p>
           </div>
         </div>
 
-        <div class="bg-[#3d0002] p-8 lg:p-10 flex flex-col sm:flex-row gap-8 items-start shadow-lg border border-[#78181e] hover:-translate-y-1 transition-all duration-300 reveal-init" style="transition-delay: 150ms;">
+        <div class="bg-[#400009] p-8 lg:p-10 flex flex-col sm:flex-row gap-8 items-start shadow-lg border border-[#8a2b3b] hover:-translate-y-1 transition-all duration-300 reveal-init" style="transition-delay: 150ms;">
           <div class="relative shrink-0 overflow-hidden border-2 border-terracota/60">
             <img alt="Lic. Sofía Valenzuela" class="w-28 h-28 sm:w-36 sm:h-36 object-cover shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrD2DpOCQiiQh1O3W_bHabk7p3ShastfhCNL0AS1_-q_7U37jjO3_UqvQK-2SF2XF7EMlOA7GCOoNGjsFRta1TMOSpQdJ2ov0karDQytTn6SkN2TRbGUmbM7MCA4QEhUikHKipI9x33g77Kte-1cZi1Ll7US5AMbFEijYLMeMitiNahEC-8CHHGlsILTisbhEJ34-mFPNFYEIB20FptM38f9903H1dBp3RLzWfUICgZMHAa9VMdg4wzT0WsT"/>
           </div>
@@ -922,7 +922,7 @@
               <h3 class="font-serif text-2xl font-bold text-white">Lic. Sofía Valenzuela</h3>
               <p class="text-xs font-semibold text-terracota-light tracking-wide mt-0.5">MN 52.340 • MP 81.205</p>
             </div>
-            <p class="text-xs sm:text-sm text-[#ffdad5]/85 leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#ffffff]/85 leading-relaxed">
               Psicóloga clínica graduada en la UBA y especialista en comunicación interpersonal y vínculos. Convencida del valor terapéutico de una intervención oportuna para desactivar el desgaste antes de que se vuelva crónico.
             </p>
           </div>
@@ -932,65 +932,65 @@
   </section>
 
   <!-- ==================== 8. PREGUNTAS FRECUENTES ==================== -->
-  <section class="w-full bg-[#3d0002] py-20 lg:py-28 text-white" id="preguntas">
+  <section class="w-full bg-[#400009] py-20 lg:py-28 text-white" id="preguntas">
     <div class="max-w-4xl mx-auto px-6 lg:px-12 flex flex-col gap-12">
       <div class="flex flex-col gap-3 text-center items-center reveal-init">
         <span class="text-xs uppercase tracking-widest text-terracota-light font-semibold">DESPEJANDO DUDAS</span>
         <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-bold">
           Preguntas Frecuentes
         </h2>
-        <p class="text-sm sm:text-base text-[#ffdad5]/85 max-w-lg">
+        <p class="text-sm sm:text-base text-[#ffffff]/85 max-w-lg">
           Respuestas transparentes sobre cómo funciona la orientación focalizada de sesión única.
         </p>
       </div>
 
       <div class="flex flex-col gap-4" id="faq-accordion">
-        <div class="faq-item bg-[#4e0205] p-6 border border-[#78181e] reveal-init">
+        <div class="faq-item bg-[#5c0b17] p-6 border border-[#8a2b3b] reveal-init">
           <button class="faq-trigger w-full flex items-center justify-between text-left gap-4 font-serif text-lg font-semibold text-white group" type="button">
             <span class="group-hover:text-terracota-light transition-colors">¿Primera Pausa es una sesión de terapia?</span>
             <span class="material-symbols-outlined faq-icon text-terracota-light transition-transform duration-300">expand_more</span>
           </button>
-          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffdad5]/85 leading-relaxed">
+          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffffff]/85 leading-relaxed">
             No. Es una consulta psicológica puntual y no reemplaza una psicoterapia. Su objetivo es ofrecerte escucha profesional, ayudarte a ordenar la situación y orientarte sobre posibles próximos pasos.
           </div>
         </div>
 
-        <div class="faq-item bg-[#4e0205] p-6 border border-[#78181e] reveal-init">
+        <div class="faq-item bg-[#5c0b17] p-6 border border-[#8a2b3b] reveal-init">
           <button class="faq-trigger w-full flex items-center justify-between text-left gap-4 font-serif text-lg font-semibold text-white group" type="button">
             <span class="group-hover:text-terracota-light transition-colors">¿Qué sucede después de completar el formulario?</span>
             <span class="material-symbols-outlined faq-icon text-terracota-light transition-transform duration-300">expand_more</span>
           </button>
-          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffdad5]/85 leading-relaxed">
+          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffffff]/85 leading-relaxed">
             Revisamos tu solicitud para evaluar si Primera Pausa es un espacio adecuado para lo que necesitás. Si el formato resulta apropiado, podés elegir modalidad y uno de los turnos disponibles. Completar el formulario no significa que la consulta esté confirmada hasta que se acredita el pago.
           </div>
         </div>
 
-        <div class="faq-item bg-[#4e0205] p-6 border border-[#78181e] reveal-init">
+        <div class="faq-item bg-[#5c0b17] p-6 border border-[#8a2b3b] reveal-init">
           <button class="faq-trigger w-full flex items-center justify-between text-left gap-4 font-serif text-lg font-semibold text-white group" type="button">
             <span class="group-hover:text-terracota-light transition-colors">¿La consulta puede ser por audio o por videollamada?</span>
             <span class="material-symbols-outlined faq-icon text-terracota-light transition-transform duration-300">expand_more</span>
           </button>
-          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffdad5]/85 leading-relaxed">
+          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffffff]/85 leading-relaxed">
             Sí. Al momento de completar la solicitud y coordinar tu turno, podés elegir si preferís realizarla únicamente por audio o por videollamada.
           </div>
         </div>
 
-        <div class="faq-item bg-[#4e0205] p-6 border border-[#78181e] reveal-init">
+        <div class="faq-item bg-[#5c0b17] p-6 border border-[#8a2b3b] reveal-init">
           <button class="faq-trigger w-full flex items-center justify-between text-left gap-4 font-serif text-lg font-semibold text-white group" type="button">
             <span class="group-hover:text-terracota-light transition-colors">¿Qué diferencia hay entre una consulta programada y una prioritaria?</span>
             <span class="material-symbols-outlined faq-icon text-terracota-light transition-transform duration-300">expand_more</span>
           </button>
-          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffdad5]/85 leading-relaxed">
+          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffffff]/85 leading-relaxed">
             La consulta programada se coordina entre los próximos turnos disponibles y tiene un valor menor. La consulta prioritaria está pensada para quienes necesitan hablar lo antes posible dentro de las próximas 24 horas (sujeta a disponibilidad de las profesionales).
           </div>
         </div>
 
-        <div class="faq-item bg-[#4e0205] p-6 border border-[#78181e] reveal-init">
+        <div class="faq-item bg-[#5c0b17] p-6 border border-[#8a2b3b] reveal-init">
           <button class="faq-trigger w-full flex items-center justify-between text-left gap-4 font-serif text-lg font-semibold text-white group" type="button">
             <span class="group-hover:text-terracota-light transition-colors">¿Qué hago si estoy atravesando una emergencia?</span>
             <span class="material-symbols-outlined faq-icon text-terracota-light transition-transform duration-300">expand_more</span>
           </button>
-          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffdad5]/85 leading-relaxed">
+          <div class="faq-content hidden pt-4 text-xs sm:text-sm text-[#ffffff]/85 leading-relaxed">
             Primera Pausa no brinda atención de urgencias o emergencias. Si existe riesgo inmediato para vos o para otra persona, comunicate con el servicio de emergencias (911 / 107 / 0800-999-0091) o consultá nuestra página de <a href="/lineas-de-ayuda" class="underline text-white font-semibold">Líneas de Ayuda</a>.
           </div>
         </div>
@@ -1000,21 +1000,21 @@
 </main>
 
 <!-- ==================== BARRA FIJA INFERIOR MOBILE (TE SIGUE EN CELULAR CON ALTO IMPACTO) ==================== -->
-<div class="lg:hidden fixed bottom-0 left-0 w-full z-50 bg-[#2d0001]/95 backdrop-blur-md border-t border-[#78181e] p-3 flex items-center gap-3 shadow-[0_-8px_24px_rgba(0,0,0,0.45)]">
+<div class="lg:hidden fixed bottom-0 left-0 w-full z-50 bg-[#2b0306]/95 backdrop-blur-md border-t border-[#8a2b3b] p-3 flex items-center gap-3 shadow-[0_-8px_24px_rgba(0,0,0,0.45)]">
   <a href="/solicitar" class="flex-1 bg-terracota text-white text-xs font-bold uppercase tracking-[0.14em] py-3.5 px-4 text-center border border-[#ff9d70] flex items-center justify-center gap-2">
     <span>NECESITO HABLAR</span>
     <span>⟶</span>
   </a>
-  <a href="/solicitar?modalidad=prioritaria" class="bg-[#fdfbf7] text-[#3d0002] text-xs font-bold uppercase tracking-[0.12em] py-3.5 px-4 text-center">
+  <a href="/solicitar?modalidad=prioritaria" class="bg-[#ffffff] text-[#400009] text-xs font-bold uppercase tracking-[0.12em] py-3.5 px-4 text-center">
     <span>HOY</span>
   </a>
 </div>
 
 <!-- ==================== FOOTER ==================== -->
-<footer class="w-full bg-[#2c0002] text-white pt-16 pb-12 border-t border-[#540407]">
+<footer class="w-full bg-[#2b0306] text-white pt-16 pb-12 border-t border-[#6f1a2b]">
   <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-12">
-    <div class="bg-[#520306] p-6 lg:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-[#75161c]">
-      <div class="flex-1 text-xs sm:text-sm text-[#ffdad5] leading-relaxed">
+    <div class="bg-[#5c0b17] p-6 lg:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-[#8a2b3b]">
+      <div class="flex-1 text-xs sm:text-sm text-[#ffffff] leading-relaxed">
         <strong class="font-bold text-white">Primera Pausa no es un servicio de urgencias médicas ni guardia psiquiátrica.</strong> Si te encontrás en situación de crisis o riesgo inminente en Argentina, comunicate inmediatamente con las líneas de asistencia gratuitas: <a href="tel:911" class="font-bold text-white underline">911</a>, <a href="tel:107" class="font-bold text-white underline">107</a> (SAME), <a href="tel:144" class="font-bold text-white underline">144</a> (Violencia de Género) o al <a href="tel:08009990091" class="font-bold text-white underline">0800-999-0091</a> (Salud Mental 24 hs).
       </div>
       <a href="/lineas-de-ayuda" class="btn-editorial-outline text-xs py-2.5 px-5 shrink-0">
@@ -1031,30 +1031,30 @@
           </div>
           <span class="font-serif text-2xl font-bold tracking-tight text-white">Primera Pausa</span>
         </div>
-        <p class="text-xs sm:text-sm text-[#ffdad5]/75 max-w-sm leading-relaxed">
+        <p class="text-xs sm:text-sm text-[#ffffff]/75 max-w-sm leading-relaxed">
           Orientación psicológica focalizada en sesión única. Claridad, contención reflexiva y herramientas concretas para momentos de encrucijada.
         </p>
       </div>
 
       <div class="md:col-span-3 flex flex-col gap-2.5">
         <span class="text-xs font-bold uppercase tracking-wider text-terracota">Navegación</span>
-        <a class="text-xs sm:text-sm text-[#ffdad5]/75 hover:text-white transition-colors" href="#respirar">Respirar conmigo</a>
-        <a class="text-xs sm:text-sm text-[#ffdad5]/75 hover:text-white transition-colors" href="#situaciones">Situaciones</a>
-        <a class="text-xs sm:text-sm text-[#ffdad5]/75 hover:text-white transition-colors" href="#modalidades">Modalidades y Precios</a>
-        <a class="text-xs sm:text-sm text-[#ffdad5]/75 hover:text-white transition-colors" href="#que-trabajamos">Qué trabajamos</a>
-        <a class="text-xs sm:text-sm text-[#ffdad5]/75 hover:text-white transition-colors" href="#como-funciona">Cómo funciona</a>
-        <a class="text-xs sm:text-sm text-[#ffdad5]/75 hover:text-white transition-colors" href="/solicitar">Solicitar consulta</a>
-        <a class="text-xs sm:text-sm text-[#ffdad5]/75 hover:text-white transition-colors" href="/lineas-de-ayuda">Líneas de ayuda</a>
+        <a class="text-xs sm:text-sm text-[#ffffff]/75 hover:text-white transition-colors" href="#respirar">Respirar conmigo</a>
+        <a class="text-xs sm:text-sm text-[#ffffff]/75 hover:text-white transition-colors" href="#situaciones">Situaciones</a>
+        <a class="text-xs sm:text-sm text-[#ffffff]/75 hover:text-white transition-colors" href="#modalidades">Modalidades y Precios</a>
+        <a class="text-xs sm:text-sm text-[#ffffff]/75 hover:text-white transition-colors" href="#que-trabajamos">Qué trabajamos</a>
+        <a class="text-xs sm:text-sm text-[#ffffff]/75 hover:text-white transition-colors" href="#como-funciona">Cómo funciona</a>
+        <a class="text-xs sm:text-sm text-[#ffffff]/75 hover:text-white transition-colors" href="/solicitar">Solicitar consulta</a>
+        <a class="text-xs sm:text-sm text-[#ffffff]/75 hover:text-white transition-colors" href="/lineas-de-ayuda">Líneas de ayuda</a>
       </div>
 
       <div class="md:col-span-4 flex flex-col gap-2.5">
         <span class="text-xs font-bold uppercase tracking-wider text-terracota">Contacto y Atención</span>
-        <span class="text-xs sm:text-sm text-[#ffdad5]/75">Atención online para toda la República Argentina y residentes en el exterior de habla hispana.</span>
-        <a class="text-xs sm:text-sm text-[#ffdad5] hover:text-white transition-colors" href="mailto:hola@primerapausa.com.ar">hola@primerapausa.com.ar</a>
+        <span class="text-xs sm:text-sm text-[#ffffff]/75">Atención online para toda la República Argentina y residentes en el exterior de habla hispana.</span>
+        <a class="text-xs sm:text-sm text-[#ffffff] hover:text-white transition-colors" href="mailto:hola@primerapausa.com.ar">hola@primerapausa.com.ar</a>
       </div>
     </div>
 
-    <div class="pt-8 border-t border-[#540407] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#ffdad5]/60">
+    <div class="pt-8 border-t border-[#6f1a2b] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#ffffff]/60">
       <p>© 2026 Primera Pausa. Todos los derechos reservados.</p>
       <div class="flex items-center gap-6">
         <a class="hover:text-white transition-colors" href="/politica-de-privacidad">Política de Privacidad</a>

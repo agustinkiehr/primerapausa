@@ -10,28 +10,28 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
   <style is:inline>
     /* Overrides para unificar toda la experiencia de /solicitar en Full Bordó */
     html, body {
-      background-color: #3d0002 !important;
+      background-color: #400009 !important;
       color: #ffffff !important;
     }
     header {
-      background-color: rgba(61, 0, 2, 0.95) !important;
-      border-color: #631014 !important;
+      background-color: rgba(64, 0, 9, 0.95) !important;
+      border-color: #6f1a2b !important;
     }
     header a, header span, header nav {
-      color: #ffdad5 !important;
+      color: #ffffff !important;
     }
     footer {
-      background-color: #2c0002 !important;
-      border-color: #540407 !important;
-      color: #ffdad5 !important;
+      background-color: #2b0306 !important;
+      border-color: #6f1a2b !important;
+      color: #ffffff !important;
     }
     footer a, footer p, footer span, footer strong {
-      color: #ffdad5 !important;
+      color: #ffffff !important;
     }
     /* Estilos de tarjetas, inputs y botones del flujo de solicitud en Bordó */
     .bordo-section .card {
-      background-color: #4e0205 !important;
-      border: 1px solid #78181e !important;
+      background-color: #5c0b17 !important;
+      border: 1px solid #8a2b3b !important;
       border-radius: 1rem !important;
       color: #ffffff !important;
     }
@@ -48,12 +48,12 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
       font-weight: 700 !important;
     }
     .bordo-section .text-ink-soft {
-      color: rgba(255, 218, 213, 0.82) !important;
+      color: rgba(255, 255, 255, 0.82) !important;
     }
     .bordo-section .field {
       width: 100%;
-      background-color: #2c0002 !important;
-      border: 1px solid #78181e !important;
+      background-color: #2b0306 !important;
+      border: 1px solid #8a2b3b !important;
       border-radius: 0.75rem !important;
       padding: 0.75rem 1rem !important;
       color: #ffffff !important;
@@ -61,7 +61,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
       transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
     }
     .bordo-section .field::placeholder {
-      color: rgba(255, 218, 213, 0.45) !important;
+      color: rgba(255, 255, 255, 0.45) !important;
     }
     .bordo-section .field:focus {
       border-color: #e06d3b !important;
@@ -94,12 +94,12 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
     }
     /* Estilizado de EmergencyLines dentro de step-safety sobre fondo bordó */
     #step-safety .card, #step-safety li, #step-safety div[class*="bg-"] {
-      background-color: #4e0205 !important;
-      border-color: #78181e !important;
+      background-color: #5c0b17 !important;
+      border-color: #8a2b3b !important;
       color: #ffffff !important;
     }
     #step-safety a {
-      color: #ffc7bf !important;
+      color: #e06d3b !important;
     }
   </style>
 
@@ -121,7 +121,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
                 {opts.map(([v, l]) => (
                   <label class="cursor-pointer">
                     <input type="radio" name={`t${i}`} value={v} required class="peer sr-only" data-block={t.block ? '1' : '0'} />
-                    <span class="inline-block rounded-xl border border-[#78181e] bg-[#2c0002] px-5 py-2.5 text-sm font-semibold text-[#ffdad5] transition hover:border-[#e06d3b] peer-checked:border-[#d9531e] peer-checked:bg-[#d9531e] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[#e06d3b]/40">{l}</span>
+                    <span class="inline-block rounded-xl border border-[#8a2b3b] bg-[#2b0306] px-5 py-2.5 text-sm font-semibold text-[#ffffff] transition hover:border-[#e06d3b] peer-checked:border-[#d9531e] peer-checked:bg-[#d9531e] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[#e06d3b]/40">{l}</span>
                   </label>
                 ))}
               </div>
@@ -129,7 +129,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
           </li>
         ))}
       </ol>
-      <p id="triage-error" class="hidden rounded-xl border border-[#ff8b57] bg-[#570509] px-4 py-3 text-sm font-[#ffdad5]" role="alert">Respondé todas las preguntas para continuar.</p>
+      <p id="triage-error" class="hidden rounded-xl border border-[#ff8b57] bg-[#6f1a2b] px-4 py-3 text-sm font-[#ffffff]" role="alert">Respondé todas las preguntas para continuar.</p>
       <button type="submit" class="btn-primary self-start">Continuar <span aria-hidden="true">→</span></button>
     </form>
 
@@ -154,11 +154,11 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
       <fieldset class="flex flex-col gap-3">
         <legend class="mb-3 font-semibold text-white">¿Cuándo necesitás hablar?</legend>
         <div class="grid gap-3 sm:grid-cols-2">
-          <label class="card flex cursor-pointer gap-3 p-5 transition has-[:checked]:border-[#d9531e] has-[:checked]:bg-[#570509]">
+          <label class="card flex cursor-pointer gap-3 p-5 transition has-[:checked]:border-[#d9531e] has-[:checked]:bg-[#6f1a2b]">
             <input type="radio" name="tipo" value="programada" class="mt-1 accent-[#d9531e]" checked />
             <span><span class="font-semibold text-white">Consulta programada</span><span class="block text-sm text-ink-soft mt-0.5">Turnos desde mañana y hasta dos semanas.</span></span>
           </label>
-          <label class="card flex cursor-pointer gap-3 p-5 transition has-[:checked]:border-[#d9531e] has-[:checked]:bg-[#570509]">
+          <label class="card flex cursor-pointer gap-3 p-5 transition has-[:checked]:border-[#d9531e] has-[:checked]:bg-[#6f1a2b]">
             <input type="radio" name="tipo" value="prioritaria" class="mt-1 accent-[#d9531e]" />
             <span><span class="font-semibold text-white">Necesito hablar hoy</span><span class="block text-sm text-ink-soft mt-0.5">Turnos de las próximas 24 h, sujetos a disponibilidad. No es una guardia.</span></span>
           </label>
@@ -171,7 +171,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
           {mods.filter((m) => m.id !== 'prioritaria').map((m) => <option value={m.id}>{m.name} · {m.minutos} min · {formatPrice(m.price)}</option>)}
         </select>
       </label>
-      <p id="mod-prio" class="hidden rounded-xl border border-[#d9531e]/60 bg-[#4e0205] p-4 text-sm text-white"><strong class="text-[#e06d3b]">Pausa Prioritaria</strong> · 60 min · {formatPrice(modalidades.find((m) => m.id === 'prioritaria')!.price)}</p>
+      <p id="mod-prio" class="hidden rounded-xl border border-[#d9531e]/60 bg-[#5c0b17] p-4 text-sm text-white"><strong class="text-[#e06d3b]">Pausa Prioritaria</strong> · 60 min · {formatPrice(modalidades.find((m) => m.id === 'prioritaria')!.price)}</p>
 
       <div class="flex flex-col gap-3">
         <span class="font-semibold text-white">Profesional</span>
@@ -191,7 +191,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
 
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center pt-2">
         <button type="button" id="turno-next" class="btn-primary" disabled>Continuar <span aria-hidden="true">→</span></button>
-        <button type="button" id="sin-turno" class="text-sm font-semibold text-[#ffc7bf] hover:text-white underline underline-offset-4 transition-colors">No encuentro horario, prefiero que me contacten</button>
+        <button type="button" id="sin-turno" class="text-sm font-semibold text-[#e06d3b] hover:text-white underline underline-offset-4 transition-colors">No encuentro horario, prefiero que me contacten</button>
       </div>
     </div>
 
@@ -200,7 +200,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
       <div class="flex flex-col gap-3">
         <span class="eyebrow">Paso 3 de 3</span>
         <h1 class="text-3xl sm:text-4xl">Contanos sobre vos</h1>
-        <div id="resumen" class="rounded-2xl border border-[#d9531e]/60 bg-[#4e0205] p-5 text-white"></div>
+        <div id="resumen" class="rounded-2xl border border-[#d9531e]/60 bg-[#5c0b17] p-5 text-white"></div>
       </div>
 
       <div class="grid gap-5 sm:grid-cols-2">
@@ -209,7 +209,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
         <label class="flex flex-col gap-2"><span class="font-semibold text-white">Teléfono / WhatsApp</span><input name="telefono" type="tel" class="field" required autocomplete="tel" placeholder="+54 9 223 …" maxlength="40" /></label>
       </div>
 
-      <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="mayor18" required class="mt-1 h-4 w-4 accent-[#d9531e]" /><span class="text-[#ffdad5]">Confirmo que tengo 18 años o más.</span></label>
+      <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="mayor18" required class="mt-1 h-4 w-4 accent-[#d9531e]" /><span class="text-[#ffffff]">Confirmo que tengo 18 años o más.</span></label>
 
       <label class="flex flex-col gap-2">
         <span class="font-semibold text-white">¿Sobre qué te gustaría conversar?</span>
@@ -217,17 +217,17 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
         <textarea name="motivo" rows="5" class="field" required maxlength="2000"></textarea>
       </label>
 
-      <fieldset class="flex flex-col gap-4 rounded-2xl border border-[#78181e] bg-[#4e0205] p-5">
-        <label class="flex items-start gap-3 text-sm leading-relaxed text-[#ffdad5] cursor-pointer"><input type="checkbox" name="acepta_condiciones" required class="mt-1 h-4 w-4 shrink-0 accent-[#d9531e]" /><span>Leí, comprendí y acepto las <a href="/condiciones-del-servicio" target="_blank" class="font-semibold text-white underline hover:text-[#e06d3b]">Condiciones del Servicio</a> de Primera Pausa, incluyendo su carácter de orientación psicológica puntual, sus alcances y limitaciones, y que no constituye un servicio de emergencias ni implica el inicio de un proceso de psicoterapia.</span></label>
-        <label class="flex items-start gap-3 text-sm leading-relaxed text-[#ffdad5] cursor-pointer"><input type="checkbox" name="acepta_privacidad" required class="mt-1 h-4 w-4 shrink-0 accent-[#d9531e]" /><span>Leí la <a href="/politica-de-privacidad" target="_blank" class="font-semibold text-white underline hover:text-[#e06d3b]">Política de Privacidad</a> y consiento el tratamiento de mis datos personales, incluida la información relacionada con mi salud que decida proporcionar, para gestionar mi solicitud y la prestación del servicio.</span></label>
+      <fieldset class="flex flex-col gap-4 rounded-2xl border border-[#8a2b3b] bg-[#5c0b17] p-5">
+        <label class="flex items-start gap-3 text-sm leading-relaxed text-[#ffffff] cursor-pointer"><input type="checkbox" name="acepta_condiciones" required class="mt-1 h-4 w-4 shrink-0 accent-[#d9531e]" /><span>Leí, comprendí y acepto las <a href="/condiciones-del-servicio" target="_blank" class="font-semibold text-white underline hover:text-[#e06d3b]">Condiciones del Servicio</a> de Primera Pausa, incluyendo su carácter de orientación psicológica puntual, sus alcances y limitaciones, y que no constituye un servicio de emergencias ni implica el inicio de un proceso de psicoterapia.</span></label>
+        <label class="flex items-start gap-3 text-sm leading-relaxed text-[#ffffff] cursor-pointer"><input type="checkbox" name="acepta_privacidad" required class="mt-1 h-4 w-4 shrink-0 accent-[#d9531e]" /><span>Leí la <a href="/politica-de-privacidad" target="_blank" class="font-semibold text-white underline hover:text-[#e06d3b]">Política de Privacidad</a> y consiento el tratamiento de mis datos personales, incluida la información relacionada con mi salud que decida proporcionar, para gestionar mi solicitud y la prestación del servicio.</span></label>
       </fieldset>
 
       <input type="text" name="empresa" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
-      <p id="datos-error" class="hidden rounded-xl border border-[#ff8b57] bg-[#570509] px-4 py-3 text-sm text-[#ffdad5]" role="alert"></p>
+      <p id="datos-error" class="hidden rounded-xl border border-[#ff8b57] bg-[#6f1a2b] px-4 py-3 text-sm text-[#ffffff]" role="alert"></p>
       <div class="flex flex-wrap items-center gap-4">
         <button type="submit" class="btn-primary" id="send-btn">Reservar turno</button>
-        <button type="button" id="back-turno" class="text-sm font-semibold text-[#ffc7bf] hover:text-white underline underline-offset-4 transition-colors">Cambiar turno</button>
+        <button type="button" id="back-turno" class="text-sm font-semibold text-[#e06d3b] hover:text-white underline underline-offset-4 transition-colors">Cambiar turno</button>
       </div>
     </form>
   </section>
@@ -285,7 +285,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
     $('mod-prio').classList.toggle('hidden', !prio);
     document.querySelectorAll('.pro-chip').forEach((b) => {
       const on = b.dataset.pro === st.pro;
-      b.className = 'pro-chip rounded-xl border px-4 py-2.5 text-sm font-semibold transition ' + (on ? 'border-[#d9531e] bg-[#d9531e] text-white' : 'border-[#78181e] bg-[#2c0002] text-[#ffdad5] hover:border-[#e06d3b]');
+      b.className = 'pro-chip rounded-xl border px-4 py-2.5 text-sm font-semibold transition ' + (on ? 'border-[#d9531e] bg-[#d9531e] text-white' : 'border-[#8a2b3b] bg-[#2b0306] text-[#ffffff] hover:border-[#e06d3b]');
       b.setAttribute('aria-pressed', on);
     });
   }
@@ -321,12 +321,12 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
     $('days').innerHTML = days.map((d) => {
       const s = uniq.find((x) => dayKey(x.start) === d);
       const on = d === st.day;
-      return `<button type="button" data-day="${d}" role="option" aria-selected="${on}" class="shrink-0 rounded-xl border px-4 py-3 text-sm font-semibold capitalize transition ${on ? 'border-[#d9531e] bg-[#d9531e] text-white' : 'border-[#78181e] bg-[#2c0002] text-[#ffdad5] hover:border-[#e06d3b]'}">${fmtDay(s.start)}</button>`;
+      return `<button type="button" data-day="${d}" role="option" aria-selected="${on}" class="shrink-0 rounded-xl border px-4 py-3 text-sm font-semibold capitalize transition ${on ? 'border-[#d9531e] bg-[#d9531e] text-white' : 'border-[#8a2b3b] bg-[#2b0306] text-[#ffffff] hover:border-[#e06d3b]'}">${fmtDay(s.start)}</button>`;
     }).join('');
     const daySlots = uniq.filter((s) => dayKey(s.start) === st.day);
     $('slots').innerHTML = daySlots.map((s) => {
       const on = st.slot && st.slot.start === s.start;
-      return `<button type="button" data-start="${s.start}" data-pro="${s.profesionalId}" class="rounded-xl border px-3 py-2.5 text-sm font-semibold tabular-nums transition ${on ? 'border-[#d9531e] bg-[#d9531e] text-white' : 'border-[#78181e] bg-[#2c0002] text-[#ffdad5] hover:border-[#e06d3b]'}">${fmtTime(s.start)}</button>`;
+      return `<button type="button" data-start="${s.start}" data-pro="${s.profesionalId}" class="rounded-xl border px-3 py-2.5 text-sm font-semibold tabular-nums transition ${on ? 'border-[#d9531e] bg-[#d9531e] text-white' : 'border-[#8a2b3b] bg-[#2b0306] text-[#ffffff] hover:border-[#e06d3b]'}">${fmtTime(s.start)}</button>`;
     }).join('');
     $('agenda-msg').textContent = st.demo ? 'Agenda de muestra: todavía no está conectada al calendario real.' : '';
   }
