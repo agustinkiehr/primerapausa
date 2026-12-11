@@ -126,7 +126,9 @@ export const modalidades = [
 ];
 
 // Para sumar una profesional: copiar un bloque. foto = ruta en /public/equipo/
-// calendarEnv = variable de entorno con el ID de su calendario de Primera Pausa.
+// calendario = nombre EXACTO de su calendario de Primera Pausa en la cuenta conectada.
+//   La web lo encuentra sola por el nombre (no hace falta copiar IDs).
+// calendarEnv = (opcional) variable con el ID del calendario, si se prefiere fijarlo a mano.
 //   En ese calendario, cada evento cuyo título empieza con "Disponible" es horario reservable
 //   (puede repetirse cada semana y cambiarse una semana puntual). Ahí también caen los turnos.
 // busyEnv = (opcional) variable con el ID de su calendario personal, compartido como "libre/ocupado".
@@ -141,6 +143,7 @@ export const profesionales = [
     foto: '/equipo/barbara-bellini.jpg',
     bio: 'Licenciada en Psicología (UNMdP) y Sexóloga Clínica.',
     enfoque: ['Trauma y disociación', 'Sexología clínica', 'Formación en EMDR'],
+    calendario: 'Primera Pausa · Bárbara',
     calendarEnv: 'GCAL_ID_1',
     busyEnv: 'GCAL_BUSY_1',
     horarios: { 1: [['09:00', '13:00']], 3: [['09:00', '13:00']], 5: [['15:00', '19:00']] } as Record<number, string[][]>,
@@ -153,6 +156,7 @@ export const profesionales = [
     foto: '',
     bio: 'Licenciada en Psicología (UNMdP), formada en Modelo Sistémico y abordaje del trauma.',
     enfoque: ['Perspectiva sistémica', 'Abordaje del trauma', 'Vínculos y contexto'],
+    calendario: 'Primera Pausa · Lucía',
     calendarEnv: 'GCAL_ID_2',
     busyEnv: 'GCAL_BUSY_2',
     horarios: { 2: [['14:00', '20:00']], 4: [['14:00', '20:00']], 6: [['10:00', '13:00']] } as Record<number, string[][]>,

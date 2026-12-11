@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { env } from '../../../lib/env';
 import { gcal, googleConfigured, releaseExpiredHolds, evRange } from '../../../lib/google';
 import { profesionales } from '../../../data/site';
-import { agendaDe, calendarIdOf, esDisponible, lunesDe } from '../../../lib/agenda';
+import { agendaDe, calendarIdOf, esDisponible, lunesDe, resolverCalendarios } from '../../../lib/agenda';
 
 export const prerender = false;
 
@@ -22,10 +22,12 @@ const page = (title: string, body: string) =>
     { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } },
   );
 
-export const GET: APIRoute = async ({ params, url }) => {
+export const GET: APIRoute = async ({ params, url, request }) => {
   const adminKey = env('ADMIN_KEY')?.trim();
   const redirect = `${url.origin}/api/google/callback`;
-  const autorizado = Boolean(adminKey) && (url.searchParams.get('clave') ?? '').trim() === adminKey;
+  const cronSecret = env('CRON_SECRET');
+  const esCron = Boolean(cronSecret) && request.headers.get('authorization') === `Bearer ${cronSecret}`;
+  const autorizado = (Boolean(adminKey) && (url.searchParams.get('clave') ?? '').trim() === adminKey) || (esCron && params.accion === 'liberar');
 
   // Diagnóstico sin datos sensibles: solo nombres de variables y si coinciden.
   if (params.accion === 'estado') {
@@ -42,7 +44,7 @@ export const GET: APIRoute = async ({ params, url }) => {
 
   const ok = (b: boolean) => (b ? '<span style="color:#1b7a3a">✔ cargada</span>' : '<span style="color:#b3261e">✘ falta</span>');
   const entorno = env('VERCEL_ENV') ?? 'local';
-  const guia = () => {
+  const guia = async () => {
     const cid = Boolean(env('GOOGLE_CLIENT_ID'));
     const sec = Boolean(env('GOOGLE_CLIENT_SECRET'));
     const tok = Boolean(env('GOOGLE_REFRESH_TOKEN'));
@@ -51,11 +53,11 @@ export const GET: APIRoute = async ({ params, url }) => {
       ['GOOGLE_CLIENT_ID', cid],
       ['GOOGLE_CLIENT_SECRET', sec],
       ['GOOGLE_REFRESH_TOKEN', tok],
-      ['GCAL_ID_1', Boolean(env('GCAL_ID_1'))],
-      ['GCAL_ID_2', Boolean(env('GCAL_ID_2'))],
       ['MP_ACCESS_TOKEN', Boolean(env('MP_ACCESS_TOKEN'))],
+      ['MP_WEBHOOK_SECRET (opcional)', Boolean(env('MP_WEBHOOK_SECRET'))],
+      ['GCAL_ID_1 / GCAL_ID_2 (opcionales)', Boolean(env('GCAL_ID_1') || env('GCAL_ID_2'))],
     ]
-      .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;font-family:monospace">${k}</td><td>${ok(v as boolean)}</td></tr>`)
+      .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;font-family:monospace">${k}</td><td>${String(k).includes('opcional') && !v ? '<span style="color:#7e544d">— no hace falta</span>' : ok(v as boolean)}</td></tr>`)
       .join('');
     const clave = encodeURIComponent(url.searchParams.get('clave') ?? '');
     const paso = !cid || !sec
@@ -72,10 +74,34 @@ export const GET: APIRoute = async ({ params, url }) => {
            <p>Confirmá que en el cliente OAuth está autorizado este URI:<br><code style="user-select:all">${redirect}</code></p>
            <p><a href="/api/google/conectar?clave=${clave}" style="display:inline-block;background:#6b0003;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Conectar con Google</a></p>
            <p style="color:#7e544d">Elegí la cuenta de Google de Primera Pausa. Al final te muestra el token para copiar.</p>`
-        : `<h2>Google está conectado</h2>
-           <p><a href="/api/google/calendarios?clave=${clave}">Ver calendarios</a> · <a href="/api/google/crear-calendario?clave=${clave}&nombre=${encodeURIComponent('PP prueba Barbara')}">Crear calendario de prueba</a> · <a href="/api/google/horas?clave=${clave}">Horas por semana</a></p>`;
+        : await conectado(clave);
     return page('Configurar la agenda', `<p>Entorno: <strong>${entorno}</strong> · ${url.host}</p><table style="font-size:14px">${filas}</table>${paso}`);
   };
+
+  async function conectado(clave: string) {
+    try {
+      await resolverCalendarios(true);
+      const yo = await gcal('/calendars/primary');
+      const filas = profesionales
+        .map((p) => {
+          const id = calendarIdOf(p);
+          const fuente = env(p.calendarEnv)?.trim() ? `fijado con ${p.calendarEnv}` : 'encontrado por nombre';
+          const estado = id
+            ? `<span style="color:#1b7a3a">✔ ${fuente}</span>`
+            : `<span style="color:#b3261e">✘ no hay un calendario llamado “${p.calendario}”</span> · <a href="/api/google/crear-calendario?clave=${clave}&pro=${p.id}">Crearlo</a>`;
+          return `<tr><td style="padding:6px 16px 6px 0">${p.nombre}</td><td style="padding:6px 16px 6px 0">${p.calendario}</td><td>${estado}</td></tr>`;
+        })
+        .join('');
+      return `<h2>Google está conectado</h2>
+        <p>Cuenta conectada: <strong>${yo.id}</strong></p>
+        <table style="font-size:14px;border-collapse:collapse"><tr style="text-align:left"><th>Profesional</th><th>Calendario</th><th>Estado</th></tr>${filas}</table>
+        <p style="color:#7e544d">Cada calendario tiene que estar en esta cuenta o compartido con ella con permiso para "Hacer cambios en eventos".</p>
+        <p><a href="/api/google/horas?clave=${clave}">Horas por semana</a> · <a href="/api/google/calendarios?clave=${clave}">Ver todos los calendarios</a></p>`;
+    } catch (e) {
+      return `<h2>No se pudo leer Google</h2><p>${String((e as Error).message).slice(0, 300)}</p>
+        <p>Si el token venció, volvé a <a href="/api/google/conectar?clave=${clave}">conectar con Google</a> y cargá el token nuevo.</p>`;
+    }
+  }
 
   if (params.accion === 'configurar') {
     if (!autorizado) return new Response('No autorizado', { status: 401 });
@@ -122,17 +148,21 @@ export const GET: APIRoute = async ({ params, url }) => {
   if (params.accion === 'calendarios') {
     const j = await gcal('/users/me/calendarList');
     const rows = (j.items ?? []).map((c: any) => `<tr><td style="padding:6px 12px 6px 0">${c.summary}</td><td style="font-family:monospace;font-size:12px">${c.primary ? 'primary' : c.id}</td></tr>`).join('');
-    return page('Calendarios', `<p>Usá el ID en GCAL_ID_1 / GCAL_ID_2.</p><table>${rows}</table>`);
+    return page('Calendarios', `<p>La web encuentra solos los calendarios que se llaman como en site.ts. Si preferís fijarlos a mano, usá el ID en GCAL_ID_1 / GCAL_ID_2.</p><table>${rows}</table>`);
   }
 
   if (params.accion === 'crear-calendario') {
-    const nombre = url.searchParams.get('nombre') || 'Primera Pausa · Psicóloga 2 (prueba)';
+    const pro = profesionales.find((p) => p.id === url.searchParams.get('pro'));
+    const nombre = pro?.calendario || url.searchParams.get('nombre') || 'Primera Pausa · prueba';
+    await resolverCalendarios(true);
+    if (pro && calendarIdOf(pro)) return page('Ya existe', `<p>${pro.nombre} ya tiene su calendario.</p><p><a href="/api/google/configurar?clave=${encodeURIComponent(url.searchParams.get('clave') ?? '')}">Volver</a></p>`);
     const c = await gcal('/calendars', { method: 'POST', body: JSON.stringify({ summary: nombre, timeZone: 'America/Argentina/Buenos_Aires' }) });
-    return page('Calendario creado', `<p>${c.summary}</p><p>ID: <code>${c.id}</code></p>`);
+    return page('Calendario creado', `<p>${c.summary}</p><p>ID: <code>${c.id}</code></p><p>Compartilo con la profesional (Configuración del calendario → Compartir con personas → "Hacer cambios en eventos") y cargá su horario con bloques "Disponible".</p><p><a href="/api/google/configurar?clave=${encodeURIComponent(url.searchParams.get('clave') ?? '')}">Volver</a></p>`);
   }
 
   if (params.accion === 'liberar') {
-    const ids = [...new Set(profesionales.map(calendarIdOf))];
+    await resolverCalendarios();
+    const ids = [...new Set(profesionales.map(calendarIdOf).filter(Boolean))];
     const borrados = await Promise.all(ids.map((id) => releaseExpiredHolds(id).catch(() => 0)));
     return Response.json({ liberados: borrados.reduce((a, b) => a + b, 0) }, { headers: { 'Cache-Control': 'no-store' } });
   }

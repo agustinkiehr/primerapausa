@@ -10,8 +10,30 @@ const M = 60_000;
 
 export type Pro = (typeof profesionales)[number];
 
-/** Calendario de Primera Pausa de cada profesional (bloques "Disponible" + turnos). */
-export const calendarIdOf = (p: Pro) => env(p.calendarEnv) || 'primary';
+// Calendario de Primera Pausa de cada profesional (bloques "Disponible" + turnos).
+// Orden: variable GCAL_ID_n si está cargada; si no, el calendario de la cuenta conectada
+// cuyo nombre coincide con `calendario` en site.ts. Sin calendario, la profesional no ofrece turnos.
+let porNombre: { at: number; ids: Map<string, string> } | null = null;
+const normal = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+/** Lee la lista de calendarios de la cuenta conectada (se guarda 5 minutos). */
+export async function resolverCalendarios(forzar = false) {
+  if (!googleConfigured()) return;
+  if (!forzar && porNombre && Date.now() - porNombre.at < 5 * 60_000) return;
+  const ids = new Map<string, string>();
+  let pageToken: string | undefined;
+  do {
+    const q = new URLSearchParams({ maxResults: '250', minAccessRole: 'writer' });
+    if (pageToken) q.set('pageToken', pageToken);
+    const j = await gcal(`/users/me/calendarList?${q}`);
+    for (const c of j.items ?? []) ids.set(normal(c.summaryOverride ?? c.summary ?? ''), c.id);
+    pageToken = j.nextPageToken;
+  } while (pageToken);
+  porNombre = { at: Date.now(), ids };
+}
+
+export const calendarIdOf = (p: Pro) =>
+  env(p.calendarEnv)?.trim() || (p.calendario ? porNombre?.ids.get(normal(p.calendario)) : '') || '';
 /** Calendario personal compartido como "libre/ocupado" (opcional). */
 const personalIdOf = (p: Pro) => (p.busyEnv ? env(p.busyEnv)?.trim() : '') || '';
 
@@ -70,7 +92,9 @@ function bloquesFijos(p: Pro, from: number, to: number) {
 /** Bloques reservables y horarios ocupados de una profesional entre dos instantes. */
 export async function agendaDe(p: Pro, from: number, to: number) {
   if (!googleConfigured()) return { bloques: unir(bloquesFijos(p, from, to)), ocupado: [] as Busy[], eventos: [] as GEvent[] };
+  await resolverCalendarios();
   const cal = calendarIdOf(p);
+  if (!cal) return { bloques: [] as Busy[], ocupado: [] as Busy[], eventos: [] as GEvent[] };
   await releaseExpiredHolds(cal).catch(() => null);
   const personal = personalIdOf(p);
   const [eventos, ocupadoPersonal] = await Promise.all([

@@ -1,6 +1,6 @@
 import { agenda, modalidades, profesionales } from '../data/site';
 import { gcal, googleConfigured, GoogleError, evRange, type GEvent } from './google';
-import { calendarIdOf, ganaElTurno, reservaMinDe, sigueLibre } from './agenda';
+import { calendarIdOf, ganaElTurno, reservaMinDe, resolverCalendarios, sigueLibre } from './agenda';
 import { env } from './env';
 
 const enc = encodeURIComponent;
@@ -31,7 +31,9 @@ function eventoBase(d: Datos, inicio: string) {
 export async function crearTurno(d: Datos, profesionalId: string, inicio: string, opts: { pagoId?: string } = {}) {
   const p = profesionales.find((x) => x.id === profesionalId)!;
   const mod = modalidades.find((m) => m.id === d.modalidad)!;
+  await resolverCalendarios();
   const cal = calendarIdOf(p);
+  if (!cal) throw new Error(`Sin calendario para ${p.id}`);
   const vence = Date.now() + reservaMinDe(d.tipo) * 60_000;
   const pendiente = mpConfigured() && !opts.pagoId;
   const ev = await gcal(`/calendars/${enc(cal)}/events`, {
@@ -196,6 +198,7 @@ export async function procesarPagoAprobado(pago: any) {
     const priv = ev.extendedProperties?.private ?? {};
     const vencido = priv.pp_estado === 'reservado' && Number(priv.pp_vence || 0) < Date.now();
     if (!vencido) return { resultado: 'confirmado' as const, ...(await confirmarTurno(calendarId, eventId, pagoId)) };
+    await resolverCalendarios();
     const proId = pago.metadata?.pp_profesional ?? profesionales.find((x) => calendarIdOf(x) === calendarId)?.id;
     const mod = modalidades.find((m) => m.id === priv.pp_modalidad);
     const r = evRange(ev);
