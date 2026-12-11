@@ -49,3 +49,7 @@ npm run dev
 - **Horas por semana:** `/api/google/horas?clave=ADMIN_KEY`.
 - **Liberar reservas vencidas:** se liberan solas cada vez que alguien mira la agenda, con el cron de `vercel.json` cada 10 minutos (solo en producción) y a mano en `/api/google/liberar?clave=ADMIN_KEY`.
 - **Mercado Pago:** en vistas previas protegidas de Vercel, crear el "Protection Bypass for Automation" para que los avisos lleguen. En producción no hace falta si el sitio se sirve en el dominio propio, que no tiene protección.
+
+## Kit de logo
+
+`public/marca/` tiene el isotipo (naranja y bordó para fondo naranja), la versión circular para foto de perfil y el logo completo con texto blanco o bordó, en SVG y PNG. Se arman con Playfair Display 700 según el manual de marca.
