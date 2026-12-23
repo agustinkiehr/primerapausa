@@ -3,9 +3,11 @@ import Base from '../layouts/Base.astro';
 import EmergencyLines from '../components/EmergencyLines.astro';
 import { triage, modalidades, profesionales, site, formatPrice, agenda } from '../data/site';
 import { cargarContenido, CACHE_PANEL } from '../lib/contenido';
+import { mpConfigured } from '../lib/turnos';
 export const prerender = false;
 await cargarContenido();
 Astro.response.headers.set('Cache-Control', CACHE_PANEL);
+const conPago = mpConfigured();
 const opts = [['si', 'Sí'], ['no', 'No'], ['nose', 'No estoy seguro/a']];
 const pros = profesionales.map((p) => ({ id: p.id, nombre: p.nombre }));
 const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minutos, price: m.price }));
@@ -260,7 +262,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
   </section>
 </Base>
 
-<script define:vars={{ versions: site.legalVersions, contactEmail: site.email, pros, mods, retencion: { programada: agenda.reservaMin, prioritaria: agenda.reservaPrioritariaMin }, agendaDias: agenda.programada.hastaDias }}>
+<script define:vars={{ versions: site.legalVersions, contactEmail: site.email, pros, mods, retencion: { programada: agenda.reservaMin, prioritaria: agenda.reservaPrioritariaMin }, agendaDias: agenda.programada.hastaDias, conPago }}>
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const startedAt = Date.now();
@@ -432,7 +434,9 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
   };
   $('turno-next').addEventListener('click', () => {
     st.sinTurno = false; $('resumen').innerHTML = resumen();
-    $('retencion-msg').textContent = `Al tocar "Reservar turno" te guardamos el horario ${retencion[st.tipo] ?? retencion.programada} minutos mientras pagás con Mercado Pago. Si no se completa el pago en ese tiempo, el turno se libera.`;
+    $('retencion-msg').textContent = conPago
+      ? `Al tocar "Reservar turno" te guardamos el horario ${retencion[st.tipo] ?? retencion.programada} minutos mientras pagás con Mercado Pago. Si no se completa el pago en ese tiempo, el turno se libera.`
+      : 'Al tocar "Reservar turno" el horario queda reservado. Después te escribimos para coordinar el pago.';
     $('send-btn').textContent = 'Reservar turno'; show('step-datos');
   });
   $('sin-turno').addEventListener('click', () => {
@@ -466,7 +470,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
       if (!res.ok) throw new Error(await res.text());
       const j = await res.json();
       if (j.pago) { location.href = j.pago; return; }
-      location.href = st.sinTurno ? '/gracias' : `/gracias?reserva=ok&inicio=${encodeURIComponent(st.slot.start)}`;
+      location.href = st.sinTurno ? '/gracias' : `/gracias?reserva=${conPago ? 'ok' : 'sinpago'}&inicio=${encodeURIComponent(st.slot.start)}`;
     } catch {
       err.innerHTML = `No pudimos completar la ${st.sinTurno ? 'solicitud' : 'reserva'}. Probá de nuevo en unos minutos o escribinos a <a class="underline" href="mailto:${contactEmail}">${contactEmail}</a>.`;
       err.classList.remove('hidden'); btn.disabled = false; btn.textContent = label;
