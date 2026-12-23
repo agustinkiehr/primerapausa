@@ -16,7 +16,7 @@ import Base from '../layouts/Base.astro';
   const pp = (window as any).__pp ?? {};
   const r = pp.reserva;
   const set = (id: string, v: string) => { document.getElementById(id)!.innerHTML = v; };
-  if (r === 'ok') {
+  if (r === 'ok' || r === 'sinpago') {
     const ini = pp.inicio;
     const tz = 'America/Argentina/Buenos_Aires';
     const d0 = ini ? new Date(ini).toLocaleDateString('es-AR', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'long' }) : '';
@@ -24,7 +24,9 @@ import Base from '../layouts/Base.astro';
     set('g-icon', 'event_available');
     set('g-title', 'Tu turno está reservado');
     set('g-lead', `${when ? `${when}. ` : ''}Te llega por mail la invitación con el link de la videollamada.`);
-    set('g-note', 'Antes de la consulta revisamos tu solicitud. Si consideramos que Primera Pausa no es el espacio adecuado para tu situación, te avisamos y te devolvemos el pago completo.');
+    set('g-note', r === 'sinpago'
+      ? 'Antes de la consulta te escribimos para coordinar el pago. Si consideramos que Primera Pausa no es el espacio adecuado para tu situación, te avisamos.'
+      : 'Antes de la consulta revisamos tu solicitud. Si consideramos que Primera Pausa no es el espacio adecuado para tu situación, te avisamos y te devolvemos el pago completo.');
   } else if (r === 'pendiente') {
     set('g-title', 'Tu pago está en proceso');
     set('g-lead', 'Cuando Mercado Pago lo acredite, te llega la confirmación del turno por mail.');
