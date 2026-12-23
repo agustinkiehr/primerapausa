@@ -4,7 +4,7 @@ const { dark = false, center = false } = Astro.props;
 ---
 <div class:list={['flex flex-col gap-3', center && 'items-center text-center']}>
   <div class:list={['flex w-full flex-col gap-3 sm:w-auto sm:flex-row', center && 'sm:justify-center']}>
-    <a href="/solicitar?tipo=programada" class:list={[dark ? 'btn bg-white text-primary hover:bg-secondary-fixed' : 'btn-primary ripple']}>
+    <a href="/solicitar?tipo=programada" class:list={[dark ? 'btn bg-white text-bordo hover:bg-secondary-fixed' : 'btn-primary ripple']}>
       <span class="material-symbols-outlined" aria-hidden="true">chat</span>
       Necesito hablar
     </a>

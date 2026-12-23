@@ -1,0 +1,3 @@
+{
+  "crons": [{ "path": "/api/google/liberar", "schedule": "*/10 * * * *" }]
+}

@@ -126,8 +126,14 @@ export const modalidades = [
 ];
 
 // Para sumar una profesional: copiar un bloque. foto = ruta en /public/equipo/
-// calendarEnv = variable de entorno con el ID de su Google Calendar ("primary" si no está).
-// horarios: 0=domingo … 6=sábado, bloques "HH:MM" en hora de Argentina.
+// calendario = nombre EXACTO de su calendario de Primera Pausa en la cuenta conectada.
+//   La web lo encuentra sola por el nombre (no hace falta copiar IDs).
+// calendarEnv = (opcional) variable con el ID del calendario, si se prefiere fijarlo a mano.
+//   En ese calendario, cada evento cuyo título empieza con "Disponible" es horario reservable
+//   (puede repetirse cada semana y cambiarse una semana puntual). Ahí también caen los turnos.
+// busyEnv = (opcional) variable con el ID de su calendario personal, compartido como "libre/ocupado".
+// horarios: solo para la agenda de muestra cuando Google no está conectado.
+//   0=domingo … 6=sábado, bloques "HH:MM" en hora de Argentina.
 export const profesionales = [
   {
     id: 'barbara-bellini',
@@ -137,7 +143,9 @@ export const profesionales = [
     foto: '/equipo/barbara-bellini.jpg',
     bio: 'Licenciada en Psicología (UNMdP) y Sexóloga Clínica.',
     enfoque: ['Trauma y disociación', 'Sexología clínica', 'Formación en EMDR'],
+    calendario: 'Primera Pausa · Bárbara',
     calendarEnv: 'GCAL_ID_1',
+    busyEnv: 'GCAL_BUSY_1',
     horarios: { 1: [['09:00', '13:00']], 3: [['09:00', '13:00']], 5: [['15:00', '19:00']] } as Record<number, string[][]>,
   },
   {
@@ -145,10 +153,12 @@ export const profesionales = [
     nombre: 'Lic. Lucía Rosales',
     titulo: 'Licenciada en Psicología · Modelo Sistémico',
     matricula: 'MP 47.772',
-    foto: '',
+    foto: '/equipo/lucia-rosales.jpg',
     bio: 'Licenciada en Psicología (UNMdP), formada en Modelo Sistémico y abordaje del trauma.',
     enfoque: ['Perspectiva sistémica', 'Abordaje del trauma', 'Vínculos y contexto'],
+    calendario: 'Primera Pausa · Lucía',
     calendarEnv: 'GCAL_ID_2',
+    busyEnv: 'GCAL_BUSY_2',
     horarios: { 2: [['14:00', '20:00']], 4: [['14:00', '20:00']], 6: [['10:00', '13:00']] } as Record<number, string[][]>,
   },
 ];
@@ -157,8 +167,16 @@ export const profesionales = [
 export const agenda = {
   margenMin: 15, // descanso entre consultas
   pasoMin: 30, // cada cuánto puede empezar un turno
-  reservaMin: 15, // cuánto se guarda un turno mientras se paga
-  programada: { desdeHoras: 24, hastaDias: 14 },
+  // Cuánto se guarda un turno mientras se paga (minutos). Pedido de las clientas: 60.
+  reservaMin: 60,
+  // Lo mismo para la Pausa Prioritaria (turnos del día). Sugerencia: 20 a 30 para no bloquear turnos de hoy.
+  reservaPrioritariaMin: 60,
+  // Título que marca un bloque reservable en el calendario de cada profesional.
+  etiquetaDisponible: 'Disponible',
+  // Si un pago llega cuando la reserva ya venció y otra persona tomó el turno:
+  // 'devolver' = devolución automática por Mercado Pago · 'avisar' = solo mail al equipo.
+  pagoTardio: 'devolver' as 'devolver' | 'avisar',
+  programada: { desdeHoras: 24, hastaDias: 28 }, // hasta 4 semanas hacia adelante
   prioritaria: { desdeHoras: 2, hastaHoras: 24 },
 };
 
@@ -250,18 +268,10 @@ export const lineasAyuda = [
   { num: '141', tel: '141', title: 'Consumos problemáticos', text: 'Orientación y acompañamiento, 24 horas.' },
 ];
 
-// Preguntas de seguridad del formulario. block:true → "Sí" o "No estoy seguro/a"
-// envía a la pantalla de seguridad. La última se registra pero no bloquea.
+// Pregunta de seguridad del formulario. block:true → "Sí" o "No estoy seguro/a"
+// envía a la pantalla de seguridad.
 export const triage = [
-  { q: '¿Sentís que podrías lastimarte, quitarte la vida o poner en riesgo tu seguridad en este momento o en las próximas horas?', block: true },
-  { q: '¿En los últimos días tuviste un intento de suicidio o realizaste alguna acción para lastimarte que pueda requerir atención médica?', block: true },
-  { q: '¿Tenés en este momento un plan concreto o acceso a elementos con los que podrías hacerte daño?', block: true },
-  { q: '¿Sentís que podrías lastimar a otra persona o que podrías perder el control sobre tus acciones?', block: true },
-  { q: '¿Estás atravesando una situación de violencia, amenaza o peligro inmediato por parte de otra persona?', block: true },
-  { q: '¿Te encontrás muy desorientado/a, confundido/a, desconectado/a de la realidad, o viendo o escuchando cosas que otras personas no perciben?', block: true },
-  { q: '¿Consumiste alcohol, medicamentos u otras sustancias en una cantidad que dificulte mantener una conversación o tomar decisiones con claridad?', block: true },
-  { q: '¿Tenés síntomas físicos intensos o una situación médica que pueda requerir atención inmediata?', block: true },
-  { q: '¿Hay alguien de confianza cerca o disponible para acompañarte si llegaras a necesitar ayuda?', block: false },
+  { q: '¿Sentís que podrías quitarte la vida, lastimar gravemente a otra persona o estás en una situación de peligro inmediato?', block: true },
 ];
 
 export const formatPrice = (n: number) => '$' + n.toLocaleString('es-AR');

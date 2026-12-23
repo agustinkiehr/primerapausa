@@ -1,0 +1,54 @@
+---
+// Google Analytics 4 + Meta Pixel. Solo en páginas sin datos de salud (home y /gracias).
+// Variables (se leen al publicar): PUBLIC_GA_ID (G-…) y PUBLIC_META_PIXEL_ID (número).
+const GA_ID = import.meta.env.PUBLIC_GA_ID;
+const PIXEL_ID = import.meta.env.PUBLIC_META_PIXEL_ID;
+---
+<script is:inline>
+  // Guarda lo que la página necesita de la dirección y la limpia antes de cargar Analytics y Meta,
+  // así no reciben datos del turno ni del pago (horario, IDs de calendario o de Mercado Pago).
+  (function () {
+    var q = new URLSearchParams(location.search);
+    window.__pp = {
+      reserva: q.get('reserva'),
+      inicio: q.get('inicio'),
+      modalidad: q.get('m'),
+      valor: Number(q.get('v')) || null,
+      pago: q.get('payment_id') || q.get('collection_id'),
+      pagado: (q.get('status') || q.get('collection_status')) === 'approved',
+    };
+    // Se conservan solo los parámetros de campañas (utm_*, gclid, fbclid…) para no perder la atribución de la pauta.
+    var keep = new URLSearchParams();
+    q.forEach(function (v, k) { if (/^utm_|^(gclid|fbclid|gbraid|wbraid)$/.test(k)) keep.append(k, v); });
+    var limpio = location.pathname + (keep.toString() ? '?' + keep : '') + location.hash;
+    if (limpio !== location.pathname + location.search + location.hash) history.replaceState(null, '', limpio);
+  })();
+</script>
+{GA_ID && (
+  <Fragment>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+    <script is:inline define:vars={{ GA_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    </script>
+  </Fragment>
+)}
+{PIXEL_ID && (
+  <script is:inline define:vars={{ PIXEL_ID }}>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID); fbq('track', 'PageView');
+  </script>
+)}
+<script is:inline>
+  // Reserva pagada: un solo evento por pago, con monto y moneda. Sin modalidad, horario ni datos de la persona.
+  (function () {
+    var p = window.__pp || {};
+    if (p.reserva !== 'ok' || !p.pagado) return;
+    var id = 'pp-' + (p.pago || Date.now());
+    var datos = { currency: 'ARS', value: p.valor || 0 };
+    if (window.gtag) gtag('event', 'purchase', Object.assign({ transaction_id: id }, datos));
+    if (window.fbq) fbq('track', 'Purchase', datos, { eventID: id });
+  })();
+</script>
