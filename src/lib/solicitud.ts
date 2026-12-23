@@ -42,7 +42,7 @@ export async function enviarMail(d: any, turno?: { inicio: string; profesionalId
     </table>
     <h3 style="color:#6b0003;margin:20px 0 6px">Motivo de consulta</h3>
     <p style="white-space:pre-wrap;background:#f6f3ed;padding:12px;border-radius:8px;margin:0">${esc(d.motivo)}</p>
-    <h3 style="color:#6b0003;margin:20px 0 6px">Preguntas de seguridad</h3>
+    <h3 style="color:#6b0003;margin:20px 0 6px">Pregunta de seguridad</h3>
     <ol style="font-size:13px;padding-left:18px;margin:0">
       ${triage.map((q, i) => `<li style="margin-bottom:4px">${esc(q.q)} <strong>${esc(ans[t[`t${i}`]] ?? '—')}</strong></li>`).join('')}
     </ol>

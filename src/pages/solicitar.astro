@@ -131,14 +131,14 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
     <form id="step-triage" class="flex flex-col gap-8" novalidate>
       <div class="flex flex-col gap-3">
         <span class="eyebrow">Paso 1 de 3</span>
-        <h1 class="text-3xl sm:text-4xl">Antes de empezar, unas preguntas de cuidado</h1>
-        <p class="leading-relaxed text-ink-soft">Nos ayudan a saber si Primera Pausa es el espacio adecuado para lo que estás atravesando hoy. Tus respuestas no se guardan si el formato no es adecuado.</p>
+        <h1 class="text-3xl sm:text-4xl">Antes de empezar, una pregunta de cuidado</h1>
+        <p class="leading-relaxed text-ink-soft">Nos ayuda a saber si Primera Pausa es el espacio adecuado para lo que estás atravesando hoy. Tus respuestas no se guardan si el formato no es adecuado.</p>
       </div>
       <ol class="flex flex-col gap-4">
         {triage.map((t, i) => (
           <li class="card p-5 sm:p-6">
             <fieldset>
-              <legend class="font-medium leading-relaxed text-white"><span class="mr-1.5 font-serif font-bold text-[#e06d3b]">{i + 1}.</span> {t.q}</legend>
+              <legend class="font-medium leading-relaxed text-white">{triage.length > 1 && <span class="mr-1.5 font-serif font-bold text-[#e06d3b]">{i + 1}.</span>} {t.q}</legend>
               <div class="mt-4 flex flex-wrap gap-2.5">
                 {opts.map(([v, l]) => (
                   <label class="cursor-pointer">
@@ -151,7 +151,7 @@ const mods = modalidades.map((m) => ({ id: m.id, name: m.name, minutos: m.minuto
           </li>
         ))}
       </ol>
-      <p id="triage-error" class="hidden rounded-xl border border-[#ff8b57] bg-[#6f1a2b] px-4 py-3 text-sm font-[#ffffff]" role="alert">Respondé todas las preguntas para continuar.</p>
+      <p id="triage-error" class="hidden rounded-xl border border-[#ff8b57] bg-[#6f1a2b] px-4 py-3 text-sm font-[#ffffff]" role="alert">{triage.length > 1 ? 'Respondé todas las preguntas para continuar.' : 'Respondé la pregunta para continuar.'}</p>
       <button type="submit" class="btn-primary self-start">Continuar <span aria-hidden="true">→</span></button>
     </form>
 

@@ -268,18 +268,10 @@ export const lineasAyuda = [
   { num: '141', tel: '141', title: 'Consumos problemáticos', text: 'Orientación y acompañamiento, 24 horas.' },
 ];
 
-// Preguntas de seguridad del formulario. block:true → "Sí" o "No estoy seguro/a"
-// envía a la pantalla de seguridad. La última se registra pero no bloquea.
+// Pregunta de seguridad del formulario. block:true → "Sí" o "No estoy seguro/a"
+// envía a la pantalla de seguridad.
 export const triage = [
-  { q: '¿Sentís que podrías lastimarte, quitarte la vida o poner en riesgo tu seguridad en este momento o en las próximas horas?', block: true },
-  { q: '¿En los últimos días tuviste un intento de suicidio o realizaste alguna acción para lastimarte que pueda requerir atención médica?', block: true },
-  { q: '¿Tenés en este momento un plan concreto o acceso a elementos con los que podrías hacerte daño?', block: true },
-  { q: '¿Sentís que podrías lastimar a otra persona o que podrías perder el control sobre tus acciones?', block: true },
-  { q: '¿Estás atravesando una situación de violencia, amenaza o peligro inmediato por parte de otra persona?', block: true },
-  { q: '¿Te encontrás muy desorientado/a, confundido/a, desconectado/a de la realidad, o viendo o escuchando cosas que otras personas no perciben?', block: true },
-  { q: '¿Consumiste alcohol, medicamentos u otras sustancias en una cantidad que dificulte mantener una conversación o tomar decisiones con claridad?', block: true },
-  { q: '¿Tenés síntomas físicos intensos o una situación médica que pueda requerir atención inmediata?', block: true },
-  { q: '¿Hay alguien de confianza cerca o disponible para acompañarte si llegaras a necesitar ayuda?', block: false },
+  { q: '¿Sentís que podrías quitarte la vida, lastimar gravemente a otra persona o estás en una situación de peligro inmediato?', block: true },
 ];
 
 export const formatPrice = (n: number) => '$' + n.toLocaleString('es-AR');
